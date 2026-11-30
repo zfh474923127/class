@@ -3,38 +3,46 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI 基础 · 学习框架 — 概念地图 / 词元 / CNN / RNN / Transformer / 生成系统 / 模型评估</title>
+<title>AI 基础 · 系统化学习框架与概念地图</title>
 <style>
   :root {
     color-scheme: light;
-    --bg: #F2F2F4;
+    --bg: #F4F4F6;
     --surface: #FFFFFF;
-    --surface-muted: #F7F7F8;
-    --text: #171717;
-    --text-muted: #52525B;
-    --border: rgba(23, 23, 23, 0.12);
-    --brand: #0AB861;
-    --brand-strong: #02743B;
-    --brand-soft: #E5FFF2;
-    --brand-line: #0FDC78;
-    --radius-card: 12px;
+    --surface-muted: #F8F9FA;
+    --text: #18181B;
+    --text-muted: #71717A;
+    --border: rgba(24, 24, 27, 0.1);
+    --brand: #059669;
+    --brand-strong: #047857;
+    --brand-soft: #ECFDF5;
+    --brand-line: #10B981;
+    --accent: #2563EB;
+    --accent-soft: #EFF6FF;
+    --warning: #D97706;
+    --warning-soft: #FEF3C7;
+    --radius-card: 14px;
     --radius: 8px;
-    --font-sans: "PingFang SC", "Microsoft YaHei", "SF Pro Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-sans: "PingFang SC", "Microsoft YaHei", "SF Pro Text", system-ui, -apple-system, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, Consolas, Menlo, monospace;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       color-scheme: dark;
-      --bg: #0F0F10;
-      --surface: #1C1C1E;
-      --surface-muted: #262626;
-      --text: #E5E5E5;
+      --bg: #121214;
+      --surface: #1E1E22;
+      --surface-muted: #27272A;
+      --text: #F4F4F5;
       --text-muted: #A1A1AA;
-      --border: rgba(229, 229, 229, 0.14);
-      --brand: #32F08C;
-      --brand-strong: #32F08C;
-      --brand-soft: #004D26;
-      --brand-line: #32F08C;
+      --border: rgba(244, 244, 245, 0.12);
+      --brand: #34D399;
+      --brand-strong: #10B981;
+      --brand-soft: #064E3B;
+      --brand-line: #34D399;
+      --accent: #60A5FA;
+      --accent-soft: #1E3A8A;
+      --warning: #FBBF24;
+      --warning-soft: #78350F;
     }
   }
   * { box-sizing: border-box; }
@@ -43,33 +51,112 @@
     background: var(--bg);
     color: var(--text);
     font-family: var(--font-sans);
-    padding: 32px 16px 48px;
+    padding: 0 16px 64px;
     -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
   }
-  .wrap { max-width: 900px; margin: 0 auto; }
-  h1 {
-    font-size: 22px;
-    font-weight: 600;
-    margin: 0 0 4px;
+
+  /* Sticky Navigation */
+  .top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+    margin: 0 -16px 32px;
+    backdrop-filter: blur(12px);
+    background-opacity: 0.9;
   }
-  .sub {
+  .nav-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 16px;
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-inner a {
     color: var(--text-muted);
+    text-decoration: none;
     font-size: 13px;
-    margin: 0 0 20px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: var(--radius);
+    transition: all 0.2s;
   }
+  .nav-inner a:hover, .nav-inner a.active {
+    color: var(--brand-strong);
+    background: var(--brand-soft);
+  }
+
+  .wrap { max-width: 1000px; margin: 0 auto; }
+  
+  header.hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: 32px;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+  }
+  h1 { font-size: 26px; font-weight: 700; margin: 0 0 8px; color: var(--text); }
+  .sub { color: var(--text-muted); font-size: 14px; margin: 0; }
+
+  /* Cards & Layout */
   .card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-card);
-    padding: 20px;
-    margin-bottom: 20px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.02);
   }
   .card h2 {
-    font-size: 15px;
+    font-size: 17px;
     font-weight: 600;
-    margin: 0 0 14px;
+    margin: 0 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
   }
-  svg { display: block; width: 100%; height: auto; }
+  
+  /* Module Headers */
+  .mod-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 48px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--brand);
+    scroll-margin-top: 80px;
+  }
+  .mod-no {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--brand-strong);
+    background: var(--brand-soft);
+    border: 1px solid var(--brand);
+    border-radius: 999px;
+    padding: 3px 12px;
+  }
+  .mod-name { font-size: 20px; font-weight: 700; }
+  .mod-goal { color: var(--text-muted); font-size: 13px; margin: 0 0 20px; font-weight: 400; }
+
+  /* Grid Systems */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  @media (max-width: 840px) {
+    .grid2, .grid3, .grid4 { grid-template-columns: 1fr; }
+  }
+
+  /* Elements */
+  svg { display: block; width: 100%; height: auto; margin: 16px 0; }
   .grid-dot { fill: rgba(128,128,128,.22); }
   .edge {
     fill: none;
@@ -80,134 +167,135 @@
     stroke-linejoin: round;
   }
   .edge.main { stroke: var(--brand-line); stroke-opacity: .9; }
-  .node-box {
-    fill: var(--surface);
-    stroke: var(--border);
-    stroke-width: 1;
-  }
-  .node-focus .node-box {
-    fill: var(--brand-soft);
-    stroke: var(--brand);
-    stroke-width: 1.6;
-  }
-  .node-title {
-    fill: var(--text);
-    font-size: 14px;
-    font-weight: 500;
-  }
+  .node-box { fill: var(--surface); stroke: var(--border); stroke-width: 1; }
+  .node-focus .node-box { fill: var(--brand-soft); stroke: var(--brand); stroke-width: 1.6; }
+  .node-title { fill: var(--text); font-size: 14px; font-weight: 500; }
   .node-focus .node-title { fill: var(--brand-strong); }
-  .node-sub {
-    fill: var(--text-muted);
-    font-size: 12px;
-  }
+  .node-sub { fill: var(--text-muted); font-size: 12px; }
   .node-focus .node-sub { fill: var(--brand-strong); opacity: .75; }
 
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  @media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
-  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  @media (max-width: 720px) { .grid3 { grid-template-columns: 1fr; } }
-  .grid3 .card { margin-bottom: 0; }
-  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-  @media (max-width: 960px) { .grid4 { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 520px) { .grid4 { grid-template-columns: 1fr; } }
-  .term-en {
-    display: block;
-    color: var(--text-muted);
-    font-size: 11px;
-    font-weight: 500;
-    margin-top: 3px;
-  }
-  .def { font-size: 13px; line-height: 1.7; margin: 0 0 8px; }
+  .term-en { display: block; color: var(--text-muted); font-size: 11px; font-weight: 500; margin-top: 3px; }
+  .def { font-size: 13px; line-height: 1.7; margin: 0 0 10px; }
   .def strong { color: var(--brand-strong); font-weight: 600; }
-  .relation { color: var(--text-muted); font-size: 12px; margin: 14px 0 0; text-align: center; }
+  .relation { color: var(--text-muted); font-size: 13px; margin: 16px 0 0; text-align: center; font-style: italic; }
   .flow-arrow { stroke-opacity: .75; marker-end: url(#cnn-arrow); }
   .arrow-head { fill: var(--text-muted); }
   .flow-arrow-alt { stroke-opacity: .75; marker-end: url(#tk-arrow); }
   .chip { fill: var(--brand-soft); stroke: var(--brand); stroke-width: 1.25; }
   .chip-label { fill: var(--brand-strong); font-size: 14px; font-weight: 500; }
   .chip-id { fill: var(--text-muted); font-size: 12px; font-family: var(--font-mono); }
-  .mod-head {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    margin: 30px 0 8px;
-    scroll-margin-top: 24px;
-  }
-  .mod-no {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--brand-strong);
-    background: var(--brand-soft);
-    border: 1px solid var(--brand);
-    border-radius: 999px;
-    padding: 2px 10px;
-    white-space: nowrap;
-  }
-  .mod-name { font-size: 16px; font-weight: 600; }
-  .mod-goal { color: var(--text-muted); font-size: 12px; margin: 0 0 16px; }
-  .toc { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
-  @media (max-width: 720px) { .toc { grid-template-columns: 1fr; } }
-  .toc a { color: var(--brand-strong); text-decoration: none; font-weight: 500; }
-  .toc a:hover { text-decoration: underline; }
 
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th, td {
-    border: 1px solid var(--border);
-    padding: 10px 12px;
-    text-align: center;
-  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 12px 0; }
+  th, td { border: 1px solid var(--border); padding: 12px 14px; text-align: center; }
   th { background: var(--surface-muted); font-weight: 600; }
   td.tag { font-weight: 600; white-space: nowrap; }
-  .tp { color: #05994F; }
-  .tn { color: #05994F; }
-  .fp { color: #C2410C; }
-  .fn { color: #C2410C; }
+  .tp, .tn { color: #05994F; }
+  .fp, .fn { color: #C2410C; }
   @media (prefers-color-scheme: dark) {
     .tp, .tn { color: #32F08C; }
     .fp, .fn { color: #FB923C; }
   }
+
   ul { margin: 0; padding-left: 0; list-style: none; }
-  li {
-    padding: 10px 0;
-    border-bottom: 1px dashed var(--border);
-    font-size: 13px;
-    line-height: 1.7;
-  }
+  li { padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: 13px; line-height: 1.6; }
   li:last-child { border-bottom: none; }
-  .metric-name { font-weight: 600; }
+  .metric-name { font-weight: 600; color: var(--brand-strong); }
   code {
     font-family: var(--font-mono);
-    font-size: 12.5px;
+    font-size: 12px;
     background: var(--surface-muted);
     border: 1px solid var(--border);
     border-radius: 6px;
-    padding: 1px 7px;
+    padding: 2px 6px;
   }
-  .note { color: var(--text-muted); font-size: 12px; margin-top: 10px; }
+  .note { color: var(--text-muted); font-size: 12px; margin-top: 12px; line-height: 1.6; }
+  
+  /* Collapsible Details */
+  details {
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin: 16px 0;
+  }
+  details summary {
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--brand-strong);
+  }
+  details[open] summary { margin-bottom: 12px; }
+
+  .toc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .toc-item {
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    text-decoration: none;
+    color: var(--text);
+    display: block;
+    transition: all 0.2s;
+  }
+  .toc-item:hover {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+  }
+  .toc-item strong { display: block; color: var(--brand-strong); margin-bottom: 4px; font-size: 14px; }
+  .toc-item span { font-size: 12px; color: var(--text-muted); }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>AI 基础 · 学习框架</h1>
-  <p class="sub">五个模块循序渐进：基础概念 → 文本表示 → 网络结构 → 生成与运行 → 模型评估</p>
 
+<!-- Sticky Navigation -->
+<nav class="top-nav">
+  <div class="nav-inner">
+    <a href="#m1">模块一 · 基础概念</a>
+    <a href="#m2">模块二 · 文本表示</a>
+    <a href="#m3">模块三 · 网络结构</a>
+    <a href="#m4">模块四 · 生成与运行</a>
+    <a href="#m5">模块五 · 模型评估</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <h1>AI 基础 · 系统化学习框架</h1>
+    <p class="sub">结构化重构版：五个核心模块循序渐进，构建清晰的 AI 概念坐标系与技术全景图。</p>
+  </header>
+
+  <!-- 学习地图 / 导航卡片 -->
   <div class="card">
-    <h2>学习地图 · 建议按顺序学习</h2>
-    <ul class="toc">
-      <li><a href="#m1">模块一　基础概念 —— AI / Agent / Harness</a></li>
-      <li><a href="#m2">模块二　文本表示 —— 词元 Token</a></li>
-      <li><a href="#m3">模块三　网络结构 —— CNN / RNN / Transformer</a></li>
-      <li><a href="#m4">模块四　生成与运行 —— 六环节 / 训练超参数 / 训练与推断 / 采样参数 / 生成模型四大家族</a></li>
-      <li><a href="#m5">模块五　模型评估 —— 混淆矩阵与四个指标</a></li>
-    </ul>
+    <h2>🗺️ 核心学习地图（点击快速跳转）</h2>
+    <div class="toc-grid">
+      <a href="#m1" class="toc-item">
+        <strong>模块一：基础概念</strong>
+        <span>AI / Agent / Harness 层次关系</span>
+      </a>
+      <a href="#m2" class="toc-item">
+        <strong>模块二：文本表示</strong>
+        <span>词元 Token、Embedding 与联合嵌入空间</span>
+      </a>
+      <a href="#m3" class="toc-item">
+        <strong>模块三：网络结构</strong>
+        <span>CNN、RNN、Transformer 与三大预训练流派</span>
+      </a>
+      <a href="#m4" class="toc-item">
+        <strong>模块四：生成与运行</strong>
+        <span>六环节、训练推断、四大旋钮、生成四大家族</span>
+      </a>
+      <a href="#m5" class="toc-item">
+        <strong>模块五：模型评估</strong>
+        <span>Scaling Law、长尾分布、标注偏差与混淆矩阵</span>
+      </a>
+    </div>
   </div>
 
+  <!-- ==================== 模块一 ==================== -->
   <div class="mod-head" id="m1">
     <span class="mod-no">模块一</span>
-    <span class="mod-name">基础概念</span>
+    <span class="mod-name">基础概念体系</span>
   </div>
-  <p class="mod-goal">先建立术语坐标系：分清 AI、Agent、Harness 三者的层次关系。</p>
+  <p class="mod-goal">建立严谨的术语坐标系：精准区分 AI（领域）、LLM（引擎）、Agent（智能体）与 Harness（脚手架）的层级关系。</p>
 
   <div class="grid3">
     <div class="card">
@@ -226,1324 +314,246 @@
       <p class="note">模型负责思考，Harness 负责执行：运行工具调用、把结果回传、判断何时结束。类比：模型是引擎，Harness 是底盘与方向盘——如 Trae、Claude Code、Cursor 等编码智能体的执行框架。</p>
     </div>
   </div>
-  <p class="relation">关系链：AI 是领域 → LLM 是引擎 → Agent 是会自主干活的系统 → Harness 是让它跑起来的框架</p>
+  <p class="relation">📌 核心关系链：AI 是领域 → LLM 是引擎 → Agent 是会自主干活的系统 → Harness 是让它跑起来的框架</p>
 
+
+  <!-- ==================== 模块二 ==================== -->
   <div class="mod-head" id="m2">
     <span class="mod-no">模块二</span>
-    <span class="mod-name">文本表示 · 词元 Token</span>
+    <span class="mod-name">文本表示 · 词元 Token 与嵌入空间</span>
   </div>
-  <p class="mod-goal">理解「文字」如何变成模型能计算的「数字」——这是所有大模型的入口。</p>
+  <p class="mod-goal">透彻理解「文字」如何通过分词与嵌入变成模型能计算的「数字向量」。</p>
 
   <div class="card">
-    <h2>词元 Token · 从文字到向量</h2>
-    <svg viewBox="0 0 720 256" role="img" aria-label="词元示意：一句话被切成若干词元，每个词元对应整数 ID，再转为向量进入模型">
+    <h2>1. 词元 Token · 从文字到整数 ID</h2>
+    <svg viewBox="0 0 720 220" role="img" aria-label="词元示意：一句话被切成若干词元，每个词元对应整数 ID">
       <defs>
         <marker id="tk-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
           <path class="arrow-head" d="M1 1 L7 4 L1 7 Z"/>
         </marker>
       </defs>
-
-      <text class="node-sub" x="24" y="24">① 切分 · 一句话被切成若干词元（示意，实际取决于分词器）</text>
-
-      <rect class="chip" x="200" y="40" width="56" height="40" rx="8"/>
-      <text class="chip-label" x="228" y="66" text-anchor="middle">AI</text>
-      <text class="chip-id" x="228" y="100" text-anchor="middle">3821</text>
-
-      <rect class="chip" x="272" y="40" width="72" height="40" rx="8"/>
-      <text class="chip-label" x="308" y="66" text-anchor="middle">模型</text>
-      <text class="chip-id" x="308" y="100" text-anchor="middle">1573</text>
-
-      <rect class="chip" x="360" y="40" width="72" height="40" rx="8"/>
-      <text class="chip-label" x="396" y="66" text-anchor="middle">处理</text>
-      <text class="chip-id" x="396" y="100" text-anchor="middle">9046</text>
-
-      <rect class="chip" x="448" y="40" width="72" height="40" rx="8"/>
-      <text class="chip-label" x="484" y="66" text-anchor="middle">文本</text>
-      <text class="chip-id" x="484" y="100" text-anchor="middle">2210</text>
-
-      <text class="node-sub" x="24" y="146">② 流转 · 词元是模型实际处理的最小单位</text>
-
-      <path class="edge flow-arrow-alt" d="M186 196 H222"/>
-      <path class="edge flow-arrow-alt" d="M342 196 H378"/>
-      <path class="edge flow-arrow-alt" d="M498 196 H534"/>
-
-      <g class="node" transform="translate(66,170)">
-        <rect class="node-box" width="120" height="52" rx="8"/>
-        <text class="node-title" x="60" y="22" text-anchor="middle">原始文本</text>
-        <text class="node-sub" x="60" y="40" text-anchor="middle">字符序列</text>
-      </g>
-      <g class="node" transform="translate(222,170)">
-        <rect class="node-box" width="120" height="52" rx="8"/>
-        <text class="node-title" x="60" y="22" text-anchor="middle">分词</text>
-        <text class="node-sub" x="60" y="40" text-anchor="middle">Tokenize</text>
-      </g>
-      <g class="node-focus" transform="translate(378,170)">
-        <rect class="node-box" width="120" height="52" rx="8"/>
-        <text class="node-title" x="60" y="22" text-anchor="middle">词元 Token</text>
-        <text class="node-sub" x="60" y="40" text-anchor="middle">整数 ID</text>
-      </g>
-      <g class="node" transform="translate(534,170)">
-        <rect class="node-box" width="120" height="52" rx="8"/>
-        <text class="node-title" x="60" y="22" text-anchor="middle">向量</text>
-        <text class="node-sub" x="60" y="40" text-anchor="middle">Embedding</text>
-      </g>
+      <text class="node-sub" x="24" y="24">① 切分 · 文本序列化为分词单元</text>
+      <rect class="chip" x="200" y="40" width="56" height="40" rx="8"/><text class="chip-label" x="228" y="66" text-anchor="middle">AI</text><text class="chip-id" x="228" y="100" text-anchor="middle">3821</text>
+      <rect class="chip" x="272" y="40" width="72" height="40" rx="8"/><text class="chip-label" x="308" y="66" text-anchor="middle">模型</text><text class="chip-id" x="308" y="100" text-anchor="middle">1573</text>
+      <rect class="chip" x="360" y="40" width="72" height="40" rx="8"/><text class="chip-label" x="396" y="66" text-anchor="middle">处理</text><text class="chip-id" x="396" y="100" text-anchor="middle">9046</text>
+      <rect class="chip" x="448" y="40" width="72" height="40" rx="8"/><text class="chip-label" x="484" y="66" text-anchor="middle">文本</text><text class="chip-id" x="484" y="100" text-anchor="middle">2210</text>
+      
+      <text class="node-sub" x="24" y="140">② 转换流转链路</text>
+      <path class="edge flow-arrow-alt" d="M186 176 H222"/><path class="edge flow-arrow-alt" d="M342 176 H378"/><path class="edge flow-arrow-alt" d="M498 176 H534"/>
+      <g class="node" transform="translate(66,150)"><rect class="node-box" width="120" height="52" rx="8"/><text class="node-title" x="60" y="22" text-anchor="middle">原始文本</text><text class="node-sub" x="60" y="40" text-anchor="middle">字符序列</text></g>
+      <g class="node" transform="translate(222,150)"><rect class="node-box" width="120" height="52" rx="8"/><text class="node-title" x="60" y="22" text-anchor="middle">分词器</text><text class="node-sub" x="60" y="40" text-anchor="middle">Tokenizer</text></g>
+      <g class="node-focus" transform="translate(378,150)"><rect class="node-box" width="120" height="52" rx="8"/><text class="node-title" x="60" y="22" text-anchor="middle">词元 Token</text><text class="node-sub" x="60" y="40" text-anchor="middle">整数 ID</text></g>
+      <g class="node" transform="translate(534,150)"><rect class="node-box" width="120" height="52" rx="8"/><text class="node-title" x="60" y="22" text-anchor="middle">向量映射</text><text class="node-sub" x="60" y="40" text-anchor="middle">Embedding</text></g>
     </svg>
-    <p class="note">读法：模型不直接读「字」或「词」，而是先切成词元，再把每个词元换成整数 ID，查嵌入表得到向量后才开始计算。</p>
+    <p class="note">核心指标：上下文窗口（如 128K tokens）、API 计费标准、生成速度（tokens/s）。英文约 0.75 单词/token，中文约 1 字/token。</p>
   </div>
 
-  <div class="grid3">
+  <div class="grid2">
     <div class="card">
-      <h2>词元是什么</h2>
-      <ul>
-        <li><span class="metric-name">定义</span><br>模型处理文本的最小单位，是「文字」与「数字」之间的桥梁</li>
-        <li><span class="metric-name">谁切分</span><br>由分词器 Tokenizer 完成，常见算法：BPE / WordPiece / SentencePiece</li>
-        <li><span class="metric-name">切分规律</span><br>高频词整体成一个词元，生僻词被拆成子词；标点、空格、数字常切得很碎</li>
-      </ul>
-      <p class="note">同一个词在不同分词器下可能切成不同词元，没有统一答案。</p>
+      <h2>2. 嵌入矩阵 Embedding</h2>
+      <p class="def">词元 ID 作为行索引，在可训练的嵌入矩阵 E 中 O(1) 查表得到 <strong>d 维稠密向量</strong>（如 768 / 4096 维）。</p>
+      <p class="note">嵌入矩阵是可学习参数，随训练不断更新。方向承载语义，支持语义空间代数运算（如：国王 − 男人 + 女人 ≈ 女王）。</p>
     </div>
     <div class="card">
-      <h2>为什么重要</h2>
-      <ul>
-        <li><span class="metric-name">上下文窗口</span><br>常说的 128K，单位是词元数，不是字数</li>
-        <li><span class="metric-name">API 计费</span><br>按输入 + 输出的词元总数收费</li>
-        <li><span class="metric-name">生成速度</span><br>用 tokens/s 衡量，越快越流畅</li>
-      </ul>
-      <p class="note">粗略换算（估算）：英文约 0.75 个单词 ≈ 1 词元；中文约 1 个字 ≈ 1 词元。</p>
-    </div>
-    <div class="card">
-      <h2>常见误区</h2>
-      <ul>
-        <li><span class="metric-name">不等于字或词</span><br>子词、标点、空格都可能是独立词元</li>
-        <li><span class="metric-name">字符数 ≠ 成本</span><br>计费按词元，不按字符</li>
-        <li><span class="metric-name">特殊字符更费</span><br>emoji、生僻字可能占多个词元</li>
-      </ul>
-      <p class="note">记住一句话：模型眼中的世界，是按词元计量的。</p>
+      <h2>3. 联合嵌入空间 Joint Embedding Space</h2>
+      <p class="def">多模态（图像、文本、音频）独立编码后映射到<strong>同一个坐标系</strong>中，让匹配的跨模态样本靠近，不匹配的推远。</p>
+      <p class="note">代表模型：CLIP、SigLIP。广泛应用于零样本分类、以图搜图、跨模态检索与多模态 RAG。</p>
     </div>
   </div>
 
-  <div class="card" id="embedding">
-    <h2>嵌入 Embedding · 词元 ID 如何变成向量</h2>
-    <svg viewBox="0 0 720 232" role="img" aria-label="嵌入查表示意：词元 ID 作为行索引，在嵌入矩阵中取出一行，得到 d 维稠密向量">
-      <text class="node-sub" x="36" y="28">① 输入：词元 ID</text>
-      <g>
-        <rect class="chip" x="36" y="44" width="104" height="46" rx="8"/>
-        <text class="chip-label" x="88" y="66" text-anchor="middle" font-size="13">词元 ID</text>
-        <text class="chip-id" x="88" y="84" text-anchor="middle">2210</text>
-      </g>
-      <path class="edge flow-arrow-alt" d="M148 67 H172"/>
 
-      <text class="node-sub" x="180" y="28">② 查表：嵌入矩阵 E</text>
-      <g transform="translate(180,44)">
-        <rect class="node-box" width="150" height="120" rx="3"/>
-        <path class="edge" d="M0 24 H150 M0 48 H150 M0 72 H150 M0 96 H150"/>
-        <path class="edge" d="M30 0 V120 M60 0 V120 M90 0 V120 M120 0 V120"/>
-        <rect x="0" y="72" width="150" height="24" style="fill:var(--brand-soft);stroke:var(--brand);stroke-width:1.4"/>
-        <text class="node-sub" x="0" y="138" font-size="11">V ≈ 5 万行</text>
-        <text class="node-sub" x="150" y="138" text-anchor="end" font-size="11">d = 4096 列</text>
-      </g>
-      <path class="edge flow-arrow-alt" d="M338 104 H368"/>
-
-      <text class="node-sub" x="372" y="28">③ 输出：d 维稠密向量（模型真正读到的输入）</text>
-      <g transform="translate(372,44)">
-        <rect class="node-box" width="312" height="76" rx="8"/>
-        <text class="node-title" x="16" y="30" font-size="13">x = E[2210]</text>
-        <text class="node-sub" x="16" y="54">= [ 0.12, −0.45, 0.88, … , −0.31 ]</text>
-        <text class="node-sub" x="16" y="72" font-size="11">每个分量都是学出来的实数，可正可负</text>
-      </g>
-    </svg>
-    <p class="note">读法：词元 ID 本身没有语义（2210 只是「第 2210 行」的门牌号），真正的语义在被查出来的那行向量里。<strong>嵌入矩阵 E 是可训练参数</strong>，随训练一起更新——等价于 one-hot 乘 E，但实现上用查表，O(1) 拿到一行。常见维度：768（BERT-base）/ 1024 / 4096（大模型）。</p>
-  </div>
-
-  <div class="card" id="joint-space">
-    <h2>联合嵌入空间 Joint Embedding Space · 不同模态住进同一个坐标系</h2>
-    <svg viewBox="0 0 720 300" role="img" aria-label="联合嵌入空间示意：图像、文本、音频各自编码后映射到同一空间，匹配的跨模态样本靠近，不匹配的被推远">
-      <g>
-        <rect class="node-box" x="30" y="52" width="146" height="46" rx="8"/>
-        <text class="node-title" x="103" y="72" text-anchor="middle" font-size="13">图像编码器</text>
-        <text class="node-sub" x="103" y="89" text-anchor="middle" font-size="11">ResNet / ViT</text>
-      </g>
-      <g>
-        <rect class="node-box" x="30" y="116" width="146" height="46" rx="8"/>
-        <text class="node-title" x="103" y="136" text-anchor="middle" font-size="13">文本编码器</text>
-        <text class="node-sub" x="103" y="153" text-anchor="middle" font-size="11">Transformer</text>
-      </g>
-      <g>
-        <rect class="node-box" x="30" y="180" width="146" height="46" rx="8"/>
-        <text class="node-title" x="103" y="200" text-anchor="middle" font-size="13">音频编码器（可选）</text>
-        <text class="node-sub" x="103" y="217" text-anchor="middle" font-size="11">CLAP</text>
-      </g>
-      <path class="edge flow-arrow-alt" d="M176 75 H236"/>
-      <path class="edge flow-arrow-alt" d="M176 139 H236"/>
-      <path class="edge flow-arrow-alt" d="M176 203 H236"/>
-
-      <rect class="node-box" x="240" y="34" width="450" height="206" rx="12"/>
-      <text class="node-sub" x="254" y="56" font-size="11">共享联合嵌入空间（同一坐标系，d 维）</text>
-
-      <circle cx="352" cy="126" r="5" style="fill:#2563EB"/>
-      <text class="node-sub" x="330" y="150" font-size="11" text-anchor="middle">🐕 图像</text>
-      <circle cx="474" cy="118" r="5" style="fill:#0AB861"/>
-      <text class="node-sub" x="474" y="102" font-size="11" text-anchor="middle">「一只狗」</text>
-      <line x1="358" y1="126" x2="468" y2="119" style="stroke:#0AB861;stroke-width:2"/>
-      <text class="node-sub" x="416" y="112" font-size="10" text-anchor="middle">正对 · 拉近</text>
-
-      <circle cx="612" cy="196" r="5" style="fill:#EA580C"/>
-      <text class="node-sub" x="612" y="180" font-size="11" text-anchor="middle">「一辆汽车」</text>
-      <line x1="358" y1="132" x2="606" y2="193" style="stroke:#EA580C;stroke-width:1.2;stroke-dasharray:5 4"/>
-      <text class="node-sub" x="470" y="176" font-size="10" text-anchor="middle">负对 · 推远</text>
-      <text x="622" y="214" font-size="12" text-anchor="middle" style="fill:#EA580C">✕</text>
-      <text class="node-sub" x="254" y="228" font-size="10">实线 = 匹配的图文对；虚线 = 不匹配的负样本</text>
-    </svg>
-    <p class="note"><strong>核心思想</strong>：不是把图片「翻译」成文字，而是训练两个独立的编码器，让它们的输出在<strong>同一个坐标系里对齐</strong>——语义相同的东西坐标就接近，与模态无关。这就是 CLIP / SigLIP 的联合嵌入空间。</p>
-  </div>
-
-  <div class="grid3">
-    <div class="card">
-      <h2>嵌入的几何性质</h2>
-      <ul>
-        <li><span class="metric-name">余弦相似度</span><br><code>cos θ = a·b / (|a||b|)</code>：只看方向不看长度，是检索与聚类的默认度量</li>
-        <li><span class="metric-name">点积与欧氏距离</span><br>点积 = 余弦 × 两个模长，受长度影响；欧氏距离对绝对位置敏感。检索前通常先做 L2 归一化</li>
-        <li><span class="metric-name">方向携带语义</span><br>国王 − 男人 + 女人 ≈ 女王：向量差代表「性别」这类抽象关系轴</li>
-        <li><span class="metric-name">簇与各向异性</span><br>真实嵌入不均匀铺满空间，而是挤在低维流形上（anisotropy）——高频词方向集中，所以常需归一化 / 白化</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h2>联合空间怎么训练</h2>
-      <ul>
-        <li><span class="metric-name">对比学习 Contrastive</span><br>一个 batch 里 N 个匹配对 + N²−N 个不匹配对：正对拉近、负对推远，温度 τ 控制分布锐度</li>
-        <li><span class="metric-name">InfoNCE 损失</span><br><code>−log[ exp(sim(i,t⁺)/τ) / Σ exp(sim(i,t)/τ) ]</code>：把「在 batch 里找对那一个」变成分类问题</li>
-        <li><span class="metric-name">代表模型</span><br>CLIP（4 亿图文对，零样本分类）、SigLIP（sigmoid 版更省算力）、CLAP（音频-文本）、ImageBind（6 模态互相对齐）</li>
-        <li><span class="metric-name">用途</span><br>零样本分类（类别名当文本查询）、以图搜图 / 跨模态检索、文生图条件（SD 用 CLIP / T5 文本嵌入）、多模态 RAG</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h2>演进与常见误区</h2>
-      <ul>
-        <li><span class="metric-name">四代演进</span><br>静态词向量（word2vec / GloVe / fastText，一词一向量）→ 上下文嵌入（BERT / GPT，同词在不同句子中向量不同）→ 联合多模态嵌入（CLIP / SigLIP）→ 向量数据库 + RAG（Faiss / Milvus / pgvector 做近似最近邻 ANN）</li>
-        <li><span class="metric-name">误区：跨模型通用</span><br>不同模型的空间互不对齐，<strong>A 模型的向量不能拿去和 B 模型算相似度</strong>（除非专门做过对齐 / 蒸馏）</li>
-        <li><span class="metric-name">误区：一词一向量</span><br>静态嵌入里「苹果」只有一个向量，分不清水果和公司；动态嵌入靠上下文层的输出解决</li>
-        <li><span class="metric-name">误区：维度越大越好</span><br>维度受训练数据与目标约束，过大反而过拟合、检索变慢、存储翻倍</li>
-        <li><span class="metric-name">误区：相似 = 相关</span><br>余弦高只代表在该训练目标下接近（CLIP 擅长语义，但不擅长细粒度计数）</li>
-      </ul>
-    </div>
-  </div>
-
+  <!-- ==================== 模块三 ==================== -->
   <div class="mod-head" id="m3">
     <span class="mod-no">模块三</span>
-    <span class="mod-name">网络结构</span>
+    <span class="mod-name">网络结构 · CNN / RNN / Transformer</span>
   </div>
-  <p class="mod-goal">分清三类核心结构：CNN 擅长空间（图像），RNN 擅长时序（序列），Transformer 以自注意力+自回归成为 LLM 主力。</p>
-
-  <div class="card">
-    <h2>卷积神经网络 CNN · 数据流水线</h2>
-    <svg viewBox="0 0 720 136" role="img" aria-label="CNN 数据流水线：输入图像 → 卷积层 → ReLU 激活 → 池化层，重复堆叠后经全连接层输出类别概率">
-      <defs>
-        <marker id="cnn-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
-          <path class="arrow-head" d="M0 0 L8 4 L0 8 Z"/>
-        </marker>
-      </defs>
-      <!-- 重复堆叠提示 -->
-      <path class="edge flow-arrow" stroke-dasharray="4 4" d="M420 64 V30 H180 V60"/>
-      <text class="node-sub" x="300" y="22" text-anchor="middle">× N 重复堆叠</text>
-      <!-- 主流程箭头 -->
-      <path class="edge flow-arrow" d="M104 90 H129"/>
-      <path class="edge flow-arrow" d="M226 90 H251"/>
-      <path class="edge flow-arrow" d="M344 90 H369"/>
-      <path class="edge flow-arrow" d="M466 90 H491"/>
-      <path class="edge flow-arrow" d="M588 90 H613"/>
-
-      <g class="node" transform="translate(16,64)">
-        <rect class="node-box" width="88" height="52" rx="8"/>
-        <text class="node-title" x="44" y="23" text-anchor="middle">输入图像</text>
-        <text class="node-sub" x="44" y="41" text-anchor="middle">RGB 像素矩阵</text>
-      </g>
-      <g class="node" transform="translate(134,64)">
-        <rect class="node-box" width="92" height="52" rx="8"/>
-        <text class="node-title" x="46" y="23" text-anchor="middle">卷积层</text>
-        <text class="node-sub" x="46" y="41" text-anchor="middle">提取局部特征</text>
-      </g>
-      <g class="node" transform="translate(256,64)">
-        <rect class="node-box" width="88" height="52" rx="8"/>
-        <text class="node-title" x="44" y="23" text-anchor="middle">ReLU 激活</text>
-        <text class="node-sub" x="44" y="41" text-anchor="middle">引入非线性</text>
-      </g>
-      <g class="node" transform="translate(374,64)">
-        <rect class="node-box" width="92" height="52" rx="8"/>
-        <text class="node-title" x="46" y="23" text-anchor="middle">池化层</text>
-        <text class="node-sub" x="46" y="41" text-anchor="middle">降采样压缩</text>
-      </g>
-      <g class="node" transform="translate(496,64)">
-        <rect class="node-box" width="92" height="52" rx="8"/>
-        <text class="node-title" x="46" y="23" text-anchor="middle">全连接层</text>
-        <text class="node-sub" x="46" y="41" text-anchor="middle">汇总全部特征</text>
-      </g>
-      <g class="node-focus" transform="translate(618,64)">
-        <rect class="node-box" width="86" height="52" rx="8"/>
-        <text class="node-title" x="43" y="23" text-anchor="middle">输出</text>
-        <text class="node-sub" x="43" y="41" text-anchor="middle">类别概率</text>
-      </g>
-    </svg>
-    <p class="note">读法：图像经「卷积 → ReLU → 池化」逐层堆叠，特征由简单到复杂（边缘 → 纹理 → 部件 → 整体），最终由全连接层输出分类结果。</p>
-  </div>
+  <p class="mod-goal">理清三大主流神经网络架构的演进脉络：空间特征（CNN）、时序依赖（RNN）与全局自注意力（Transformer）。</p>
 
   <div class="grid3">
     <div class="card">
-      <h2>CNN 核心组件</h2>
+      <h2>CNN · 卷积神经网络</h2>
+      <p class="def">擅长处理<strong>空间网格数据（图像）</strong>。</p>
       <ul>
-        <li><span class="metric-name">卷积层 Conv</span><br>卷积核（如 3×3）在输入上滑动做乘加运算，提取边缘、纹理等局部特征</li>
-        <li><span class="metric-name">激活函数 ReLU</span><br>f(x) = max(0, x)，引入非线性，让网络能拟合复杂模式</li>
-        <li><span class="metric-name">池化层 Pooling</span><br>最大池化取窗口内最大值，压缩尺寸、保留显著特征、抗轻微偏移</li>
-        <li><span class="metric-name">全连接层 FC</span><br>把特征图展平后汇总，输出各类别得分</li>
+        <li><span class="metric-name">三大特性</span>局部感受野、权值共享、平移不变性</li>
+        <li><span class="metric-name">核心组件</span>卷积层 (Conv) + 激活函数 (ReLU) + 池化层 (Pooling) + 全连接层 (FC)</li>
+        <li><span class="metric-name">演进</span>LeNet → ResNet (残差连接)</li>
       </ul>
     </div>
     <div class="card">
-      <h2>CNN 三大特性</h2>
+      <h2>RNN · 循环神经网络</h2>
+      <p class="def">擅长处理<strong>时序序列数据</strong>。</p>
       <ul>
-        <li><span class="metric-name">局部感受野</span><br>每个神经元只看一小块区域，符合图像"局部相关"的先验</li>
-        <li><span class="metric-name">权值共享</span><br>同一个卷积核扫遍全图，参数量远小于全连接网络</li>
-        <li><span class="metric-name">平移不变性</span><br>目标移动位置后，同一组卷积核仍能捕捉到相同特征</li>
+        <li><span class="metric-name">核心机制</span>隐藏状态 h_t 沿时间轴传递记忆</li>
+        <li><span class="metric-name">局限</span>长序列下容易产生梯度消失或梯度爆炸</li>
+        <li><span class="metric-name">变体</span>LSTM / GRU（引入门控机制改善长距离依赖）</li>
       </ul>
-      <p class="note">与全连接网络相比：参数更少、训练更快、更适配图像结构。</p>
     </div>
     <div class="card">
-      <h2>尺寸公式与经典网络</h2>
+      <h2>Transformer · 大模型基石</h2>
+      <p class="def">以<strong>自注意力机制</strong>替代循环与卷积，实现全并行计算。</p>
       <ul>
-        <li><span class="metric-name">输出尺寸</span><br><code>O = (N − K + 2P) / S + 1</code></li>
-        <li><span class="metric-name">符号说明</span><br>N 输入边长 · K 卷积核 · P 零填充 · S 步幅</li>
-        <li><span class="metric-name">经典演进</span><br>LeNet → AlexNet → VGG → ResNet（残差连接）</li>
-        <li><span class="metric-name">典型应用</span><br>图像分类、目标检测、人脸识别、医学影像</li>
+        <li><span class="metric-name">核心</span>Q·K·V 自注意力、多头注意力机制 (Multi-Head Attention)</li>
+        <li><span class="metric-name">特点</span>并行建模长距离依赖，扩展性极强 (Scaling)</li>
       </ul>
     </div>
   </div>
 
   <div class="card">
-    <h2>循环神经网络 RNN · 按时间步展开</h2>
-    <svg viewBox="0 0 720 190" role="img" aria-label="RNN 按时间展开图：x1至x4依次输入RNN单元，隐藏状态在单元间横向传递，每步输出y1至y4">
-      <!-- 输出箭头 -->
-      <path class="edge flow-arrow" d="M138 76 V48"/>
-      <path class="edge flow-arrow" d="M286 76 V48"/>
-      <path class="edge flow-arrow" d="M434 76 V48"/>
-      <path class="edge flow-arrow" d="M582 76 V48"/>
-      <!-- 输出 y -->
-      <g class="node" transform="translate(88,8)">
-        <rect class="node-box" width="100" height="36" rx="8"/>
-        <text class="node-title" x="50" y="23" text-anchor="middle">y₁ 输出</text>
-      </g>
-      <g class="node" transform="translate(236,8)">
-        <rect class="node-box" width="100" height="36" rx="8"/>
-        <text class="node-title" x="50" y="23" text-anchor="middle">y₂ 输出</text>
-      </g>
-      <g class="node" transform="translate(384,8)">
-        <rect class="node-box" width="100" height="36" rx="8"/>
-        <text class="node-title" x="50" y="23" text-anchor="middle">y₃ 输出</text>
-      </g>
-      <g class="node" transform="translate(532,8)">
-        <rect class="node-box" width="100" height="36" rx="8"/>
-        <text class="node-title" x="50" y="23" text-anchor="middle">y₄ 输出</text>
-      </g>
-      <!-- 隐藏状态传递 -->
-      <path class="edge flow-arrow" d="M188 100 H231"/>
-      <path class="edge flow-arrow" d="M336 100 H379"/>
-      <path class="edge flow-arrow" d="M484 100 H527"/>
-      <text class="node-sub" x="209" y="92" text-anchor="middle">h₁</text>
-      <text class="node-sub" x="357" y="92" text-anchor="middle">h₂</text>
-      <text class="node-sub" x="505" y="92" text-anchor="middle">h₃</text>
-      <!-- RNN 单元 -->
-      <g class="node-focus" transform="translate(88,76)">
-        <rect class="node-box" width="100" height="48" rx="8"/>
-        <text class="node-title" x="50" y="29" text-anchor="middle">RNN 单元</text>
-      </g>
-      <g class="node-focus" transform="translate(236,76)">
-        <rect class="node-box" width="100" height="48" rx="8"/>
-        <text class="node-title" x="50" y="29" text-anchor="middle">RNN 单元</text>
-      </g>
-      <g class="node-focus" transform="translate(384,76)">
-        <rect class="node-box" width="100" height="48" rx="8"/>
-        <text class="node-title" x="50" y="29" text-anchor="middle">RNN 单元</text>
-      </g>
-      <g class="node-focus" transform="translate(532,76)">
-        <rect class="node-box" width="100" height="48" rx="8"/>
-        <text class="node-title" x="50" y="29" text-anchor="middle">RNN 单元</text>
-      </g>
-      <!-- 输入箭头 -->
-      <path class="edge flow-arrow" d="M138 148 V128"/>
-      <path class="edge flow-arrow" d="M286 148 V128"/>
-      <path class="edge flow-arrow" d="M434 148 V128"/>
-      <path class="edge flow-arrow" d="M582 148 V128"/>
-      <!-- 输入 x -->
-      <g class="node" transform="translate(88,148)">
-        <rect class="node-box" width="100" height="36" rx="8"/>
-        <text class="node-title" x="50" y="23" text-anchor="middle">x₁ 输入</text>
-      </g>
-      <g class="node" transform="translate(236,148)">
-        <rect class="node-box" width="100" height="36" rx="8"/>
-        <text class="node-title" x="50" y="23" text-anchor="middle">x₂ 输入</text>
-      </g>
-      <g class="node" transform="translate(384,148)">
-        <rect class="node-box" width="100" height="36" rx="8"/>
-        <text class="node-title" x="50" y="23" text-anchor="middle">x₃ 输入</text>
-      </g>
-      <g class="node" transform="translate(532,148)">
-        <rect class="node-box" width="100" height="36" rx="8"/>
-        <text class="node-title" x="50" y="23" text-anchor="middle">x₄ 输入</text>
-      </g>
-    </svg>
-    <p class="note">读法：同一组参数在所有时间步共享；隐藏状态 h 沿横向箭头传递，把「上文信息」带给下一步——这就是 RNN 的记忆。y₁–y₄ 可逐步输出，也可只在末步输出。</p>
-  </div>
-
-  <div class="grid3">
-    <div class="card">
-      <h2>RNN 核心机制</h2>
-      <ul>
-        <li><span class="metric-name">隐藏状态 Hidden State</span><br><code>h_t = f(W_x·x_t + W_h·h_{t-1} + b)</code>，充当"记忆"，携带历史信息前进</li>
-        <li><span class="metric-name">按时间展开</span><br>同一个单元在 t = 1…T 逐步复用，等价于一条沿时间的深链</li>
-        <li><span class="metric-name">参数共享</span><br>W_x、W_h 在所有时间步复用，参数量与序列长度无关</li>
-        <li><span class="metric-name">输出方式</span><br>可每步输出 y_t（逐词生成），也可只在末步输出（序列分类）</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h2>局限与改进</h2>
-      <ul>
-        <li><span class="metric-name">梯度消失 / 爆炸</span><br>长序列反向传播时梯度连乘衰减或放大，难以学习长距离依赖</li>
-        <li><span class="metric-name">LSTM 长短期记忆</span><br>遗忘门 / 输入门 / 输出门，选择性地记住与遗忘</li>
-        <li><span class="metric-name">GRU</span><br>简化为更新门 + 重置门，参数更少、效果接近</li>
-        <li><span class="metric-name">走向 Transformer</span><br>自注意力可并行建模长依赖，已成 NLP 主流架构——<a href="#transformer" style="color:var(--brand-strong);">下文详解自回归 + 自注意力 →</a></li>
-      </ul>
-    </div>
-    <div class="card">
-      <h2>CNN vs RNN · 应用</h2>
-      <ul>
-        <li><span class="metric-name">擅长数据</span><br>CNN 吃"空间邻域"（图像），RNN 记"时间前后"（序列）</li>
-        <li><span class="metric-name">典型应用</span><br>文本生成、机器翻译、语音识别、时间序列预测</li>
-        <li><span class="metric-name">记忆口诀</span><br>CNN 看"局部形状"，RNN 记"上下文顺序"</li>
-      </ul>
-      <p class="note">提示：如今 NLP 任务多被 Transformer 取代，RNN 更常出现在轻量序列与时序预测场景。</p>
-    </div>
-  </div>
-
-  <div class="card" id="transformer">
-    <h2>Transformer · 自注意力 + 自回归</h2>
-    <svg viewBox="0 0 720 230" role="img" aria-label="Transformer 自注意力机制：输入 token 序列，Query Key Value 三个投影并行计算注意力权重，加权求和后经残差+FFN 输出">
-      <defs>
-        <marker id="tf-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
-          <path class="arrow-head" d="M0 0 L8 4 L0 8 Z"/>
-        </marker>
-      </defs>
-      <!-- 输入 token 行 -->
-      <g class="node" transform="translate(40,36)">
-        <rect class="node-box" width="100" height="40" rx="8"/>
-        <text class="node-title" x="50" y="25" text-anchor="middle">token₁</text>
-      </g>
-      <g class="node" transform="translate(200,36)">
-        <rect class="node-box" width="100" height="40" rx="8"/>
-        <text class="node-title" x="50" y="25" text-anchor="middle">token₂</text>
-      </g>
-      <g class="node" transform="translate(360,36)">
-        <rect class="node-box" width="100" height="40" rx="8"/>
-        <text class="node-title" x="50" y="25" text-anchor="middle">token₃</text>
-      </g>
-      <g class="node" transform="translate(520,36)">
-        <rect class="node-box" width="100" height="40" rx="8"/>
-        <text class="node-title" x="50" y="25" text-anchor="middle">token₄</text>
-      </g>
-
-      <!-- 注意力权重连线：从 token₃ 引向所有 token，粗细=权重大小 -->
-      <!-- token₃ ← token₁: 低关注，细 -->
-      <path class="edge" stroke-width="1.5" opacity="0.5" d="M90 76 C 110 110, 360 110, 410 76" fill="none"/>
-      <!-- token₃ ← token₂: 中等关注 -->
-      <path class="edge" stroke-width="3"   opacity="0.7" d="M250 76 C 280 110, 350 110, 410 76" fill="none"/>
-      <!-- token₃ ← token₃: 高关注（自身） -->
-      <path class="edge" stroke-width="6"   opacity="1.0" d="M410 76 L 410 118" fill="none"/>
-      <!-- token₃ ← token₄: 高关注 -->
-      <path class="edge" stroke-width="4.5" opacity="0.9" d="M570 76 C 540 110, 470 110, 410 76" fill="none"/>
-      <text class="node-sub" x="410" y="134" text-anchor="middle">注意力权重 α₃₁ α₃₂ α₃₃ α₃₄</text>
-
-      <!-- Query / Key / Value 投影标签 -->
-      <text class="node-sub" x="90"  y="18" text-anchor="middle">Q·Kᵀ → softmax → α</text>
-      <text class="node-sub" x="560" y="18" text-anchor="middle">Σ αᵢⱼ · Vⱼ</text>
-
-      <!-- 加权输出行 -->
-      <g class="node-focus" transform="translate(40,180)">
-        <rect class="node-box" width="100" height="40" rx="8"/>
-        <text class="node-title" x="50" y="25" text-anchor="middle">out₁</text>
-      </g>
-      <g class="node-focus" transform="translate(200,180)">
-        <rect class="node-box" width="100" height="40" rx="8"/>
-        <text class="node-title" x="50" y="25" text-anchor="middle">out₂</text>
-      </g>
-      <g class="node-focus" transform="translate(360,180)">
-        <rect class="node-box" width="100" height="40" rx="8"/>
-        <text class="node-title" x="50" y="25" text-anchor="middle">out₃</text>
-      </g>
-      <g class="node-focus" transform="translate(520,180)">
-        <rect class="node-box" width="100" height="40" rx="8"/>
-        <text class="node-title" x="50" y="25" text-anchor="middle">out₄</text>
-      </g>
-
-      <!-- 从注意力权重点到输出的箭头 -->
-      <path class="edge flow-arrow" d="M410 140 V176"/>
-    </svg>
-    <p class="note">读法：每个 token 通过 Q·Kᵀ 打分得到与所有 token 的注意力权重 α<sub>ij</sub>，对 Value 加权求和得到输出。粗细连线表示不同的关注程度——<strong>token₃ 此刻最关注自身和 token₄</strong>（如 "北京是中国的首都，它在北方" 中 "它" 主要关注 "北京"）。这一层是全并行计算，远快于 RNN 的逐步串联。</p>
-  </div>
-
-  <div class="grid3">
-    <div class="card">
-      <h2>自回归生成</h2>
-      <ul>
-        <li><span class="metric-name">定义</span><br>模型<strong>一次只生成一个 token</strong>，每步预测的是"下一个 token"，把它拼到输入末尾再继续</li>
-        <li><span class="metric-name">链式公式</span><br><code>P(t₁…tₙ) = Π P(tᵢ | t₁…tᵢ₋₁)</code>，整个序列概率等于每步条件概率连乘</li>
-        <li><span class="metric-name">GPT 就是自回归</span><br>GPT-3 / GPT-4 系列是<strong>Decoder-only</strong> Transformer，纯自回归架构</li>
-        <li><span class="metric-name">逐步推演</span><br>输入 "天气好" → 预测 "，" → 拼上 → 预测 "我" → … 直到生成结束符</li>
-      </ul>
-      <p class="note">与 Diffusion 的对比：Diffusion 是并行去噪生成图像，自回归是逐 token 串行生成文本/音频。</p>
-    </div>
-    <div class="card">
-      <h2>自注意力机制</h2>
-      <ul>
-        <li><span class="metric-name">Q · K · V 三板斧</span><br>每个 token 投影成 Query、Key、Value；Q 和所有 K 点积得到<strong>注意力打分</strong>，softmax 归一化后对 V 加权</li>
-        <li><span class="metric-name">并行建模长依赖</span><br>任意两个位置<strong>直接连一条权重边</strong>，不管序列多长，信息一步可达（RNN 要传 O(n) 步）</li>
-        <li><span class="metric-name">多头注意力 Multi-Head</span><br>并行跑多组 QKV 投影（如 32 头），让模型同时关注不同关系——一头关注语法、一头关注指代、一头关注情感…</li>
-        <li><span class="metric-name">优势 vs RNN</span><br>训练可并行（整句一次喂进去）、擅长长距离依赖；缺点是序列越长显存越大 O(n²)</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h2>位置编码 · 因果掩码</h2>
-      <ul>
-        <li><span class="metric-name">位置编码 Positional Encoding</span><br>自注意力本身<strong>不感知顺序</strong>（只看 token 内容），需给每个 token 注入位置向量（正弦编码 / 可学习向量），让模型知道"谁在前谁在后"</li>
-        <li><span class="metric-name">因果掩码 Causal Mask</span><br>自回归 GPT 专用：tᵢ 的注意力<strong>只能看见 t₁…tᵢ</strong>，遮住 tᵢ₊₁…（防止"偷看答案"）。用下三角矩阵实现</li>
-        <li><span class="metric-name">Encoder vs Decoder</span><br>BERT（Encoder）全注意力无掩码；GPT（Decoder）因果掩码；T5 / PaLM（Encoder-Decoder）两侧掩码不同</li>
-        <li><span class="metric-name">残差 + FFN</span><br>注意力层后接一层全连接（FFN），每层加<strong>残差连接</strong>（x + Attention(x)）让深层网络可训练</li>
-      </ul>
-      <p class="note">一张图记住：Transformer Block = Multi-Head Attention + Residual + LayerNorm + FFN + Residual + LayerNorm，堆 N 层（GPT-3 堆 96 层）。</p>
-    </div>
-  </div>
-
-  <div class="card" id="pretrain-models">
-    <h2>三种预训练模型 · Transformer 三大流派</h2>
-    <svg viewBox="0 0 720 210" role="img" aria-label="Transformer 三种预训练架构：Encoder-only（BERT）全注意力无掩码；Decoder-only（GPT）因果掩码只能看前文；Encoder-Decoder（T5/BART）两侧独立掩码">
-      <!-- ===== 左：Encoder-only BERT ===== -->
-      <text class="node-title" x="120" y="22" text-anchor="middle">Encoder-only</text>
-      <text class="node-sub"  x="120" y="40" text-anchor="middle">BERT · RoBERTa</text>
-      <!-- 输入 token -->
-      <g class="node" transform="translate(28,56)">
-        <rect class="node-box" width="36" height="28" rx="4"/>
-        <text class="node-sub" x="18" y="19" text-anchor="middle">A</text>
-      </g>
-      <g class="node" transform="translate(72,56)">
-        <rect class="node-box" width="36" height="28" rx="4"/>
-        <text class="node-sub" x="18" y="19" text-anchor="middle">B</text>
-      </g>
-      <g class="node" transform="translate(116,56)">
-        <rect class="node-box" width="36" height="28" rx="4"/>
-        <text class="node-sub" x="18" y="19" text-anchor="middle">C</text>
-      </g>
-      <g class="node" transform="translate(160,56)">
-        <rect class="node-box" width="36" height="28" rx="4"/>
-        <text class="node-sub" x="18" y="19" text-anchor="middle">D</text>
-      </g>
-      <!-- 全注意力矩阵（4×4 全填） -->
-      <g transform="translate(28,96)">
-        <rect x="0"  y="0"  width="36" height="36" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-        <rect x="44" y="0"  width="36" height="36" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-        <rect x="88" y="0"  width="36" height="36" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-        <rect x="132" y="0" width="36" height="36" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-        <rect x="0"  y="44" width="36" height="36" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-        <rect x="44" y="44" width="36" height="36" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-        <rect x="88" y="44" width="36" height="36" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-        <rect x="132" y="44" width="36" height="36" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-        <rect x="0"  y="88" width="36" height="36" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-        <rect x="44" y="88" width="36" height="36" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-        <rect x="88" y="88" width="36" height="36" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-        <rect x="132" y="88" width="36" height="36" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-        <rect x="0"  y="132" width="36" height="36" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-        <rect x="44" y="132" width="36" height="36" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-        <rect x="88" y="132" width="36" height="36" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-        <rect x="132" y="132" width="36" height="36" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-      </g>
-      <text class="node-sub" x="120" y="192" text-anchor="middle">全注意力 · 互相可见</text>
-
-      <!-- ===== 中：Decoder-only GPT ===== -->
-      <text class="node-title" x="360" y="22" text-anchor="middle">Decoder-only</text>
-      <text class="node-sub"  x="360" y="40" text-anchor="middle">GPT-3 / GPT-4 / LLaMA</text>
-      <!-- 输入 token -->
-      <g class="node" transform="translate(268,56)">
-        <rect class="node-box" width="36" height="28" rx="4"/>
-        <text class="node-sub" x="18" y="19" text-anchor="middle">A</text>
-      </g>
-      <g class="node" transform="translate(312,56)">
-        <rect class="node-box" width="36" height="28" rx="4"/>
-        <text class="node-sub" x="18" y="19" text-anchor="middle">B</text>
-      </g>
-      <g class="node" transform="translate(356,56)">
-        <rect class="node-box" width="36" height="28" rx="4"/>
-        <text class="node-sub" x="18" y="19" text-anchor="middle">C</text>
-      </g>
-      <g class="node" transform="translate(400,56)">
-        <rect class="node-box" width="36" height="28" rx="4"/>
-        <text class="node-sub" x="18" y="19" text-anchor="middle">D</text>
-      </g>
-      <!-- 因果掩码矩阵（下三角） -->
-      <g transform="translate(268,96)">
-        <!-- row 0: 只填 A -->
-        <rect x="0"   y="0"  width="36" height="36" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-        <rect x="44"  y="0"  width="36" height="36" fill="none" stroke="var(--rule)" stroke-dasharray="2 2" rx="2"/>
-        <rect x="88"  y="0"  width="36" height="36" fill="none" stroke="var(--rule)" stroke-dasharray="2 2" rx="2"/>
-        <rect x="132" y="0"  width="36" height="36" fill="none" stroke="var(--rule)" stroke-dasharray="2 2" rx="2"/>
-        <!-- row 1: A B -->
-        <rect x="0"   y="44" width="36" height="36" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-        <rect x="44"  y="44" width="36" height="36" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-        <rect x="88"  y="44" width="36" height="36" fill="none" stroke="var(--rule)" stroke-dasharray="2 2" rx="2"/>
-        <rect x="132" y="44" width="36" height="36" fill="none" stroke="var(--rule)" stroke-dasharray="2 2" rx="2"/>
-        <!-- row 2: A B C -->
-        <rect x="0"   y="88" width="36" height="36" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-        <rect x="44"  y="88" width="36" height="36" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-        <rect x="88"  y="88" width="36" height="36" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-        <rect x="132" y="88" width="36" height="36" fill="none" stroke="var(--rule)" stroke-dasharray="2 2" rx="2"/>
-        <!-- row 3: A B C D -->
-        <rect x="0"   y="132" width="36" height="36" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-        <rect x="44"  y="132" width="36" height="36" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-        <rect x="88"  y="132" width="36" height="36" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-        <rect x="132" y="132" width="36" height="36" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-      </g>
-      <text class="node-sub" x="360" y="192" text-anchor="middle">因果掩码 · 只看前文</text>
-
-      <!-- ===== 右：Encoder-Decoder T5 ===== -->
-      <text class="node-title" x="600" y="22" text-anchor="middle">Encoder-Decoder</text>
-      <text class="node-sub"  x="600" y="40" text-anchor="middle">T5 · BART · Whisper</text>
-      <!-- Encoder 侧小矩阵（全注意力，3×3） -->
-      <text class="node-sub" x="520" y="62" text-anchor="middle">Enc</text>
-      <g transform="translate(506,70)">
-        <rect x="0"  y="0" width="22" height="22" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-        <rect x="27" y="0" width="22" height="22" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-        <rect x="54" y="0" width="22" height="22" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-        <rect x="0"  y="27" width="22" height="22" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-        <rect x="27" y="27" width="22" height="22" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-        <rect x="54" y="27" width="22" height="22" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-        <rect x="0"  y="54" width="22" height="22" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-        <rect x="27" y="54" width="22" height="22" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-        <rect x="54" y="54" width="22" height="22" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-      </g>
-      <text class="node-sub" x="658" y="62" text-anchor="middle">Dec</text>
-      <!-- Decoder 侧小矩阵（因果掩码，下三角 3×3） -->
-      <g transform="translate(618,70)">
-        <rect x="0"  y="0" width="22" height="22" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-        <rect x="27" y="0" width="22" height="22" fill="none" stroke="var(--rule)" stroke-dasharray="2 2" rx="2"/>
-        <rect x="54" y="0" width="22" height="22" fill="none" stroke="var(--rule)" stroke-dasharray="2 2" rx="2"/>
-        <rect x="0"  y="27" width="22" height="22" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-        <rect x="27" y="27" width="22" height="22" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-        <rect x="54" y="27" width="22" height="22" fill="none" stroke="var(--rule)" stroke-dasharray="2 2" rx="2"/>
-        <rect x="0"  y="54" width="22" height="22" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-        <rect x="27" y="54" width="22" height="22" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-        <rect x="54" y="54" width="22" height="22" fill="var(--accent)" fill-opacity="0.8" rx="2"/>
-      </g>
-      <!-- Encoder → Decoder 交叉注意力示意箭头 -->
-      <path class="edge flow-arrow" d="M560 110 C 590 130, 590 130, 618 110"/>
-      <text class="node-sub" x="590" y="140" text-anchor="middle">Cross-Attn</text>
-      <text class="node-sub" x="600" y="192" text-anchor="middle">两端独立 + 交叉注意力</text>
-    </svg>
-    <p class="note">读法：左图格子表示"该 token 能看见谁"——BERT 全矩阵填满，每个 token 看见整个输入句；GPT 是<strong>下三角</strong>因果掩码，只能看见自己和左边；T5 把 Encoder 和 Decoder 拆开两段各自掩码，Decoder 还能通过 <strong>Cross-Attention</strong> 看见 Encoder 的编码结果（翻译时"源语言"信息）。</p>
-  </div>
-
-  <div class="grid3">
-    <div class="card">
-      <h2>BERT · Encoder-only</h2>
-      <ul>
-        <li><span class="metric-name">架构</span><br>只有 Encoder 堆叠，所有 token 全注意力互相看见，无因果掩码</li>
-        <li><span class="metric-name">预训练任务</span><br><strong>Masked Language Model</strong>：随机盖住 15% token 让模型填空；Next Sentence Prediction：判断两句是否连贯（后被 RoBERTa 移除）</li>
-        <li><span class="metric-name">代表模型</span><br>BERT-base（12 层 110M 参数）、RoBERTa、ALBERT（参数共享）、DeBERTa</li>
-        <li><span class="metric-name">擅长任务</span><br>分类（情感/意图）、序列标注（NER）、信息抽取、阅读理解——<strong>"理解"类任务</strong></li>
-      </ul>
-      <p class="note">BERT 不做生成，输出是每个位置的<strong>语义嵌入</strong>，取 <[BOS_never_used_51bce0c785ca2f68081bfa7d91973934]>> 位置作为整句表示，接一个简单分类头就能跑下游任务。</p>
-    </div>
-    <div class="card">
-      <h2>GPT · Decoder-only</h2>
-      <ul>
-        <li><span class="metric-name">架构</span><br>只有 Decoder 堆叠，<strong>因果掩码</strong>让每个 token 只能看见自己和左边</li>
-        <li><span class="metric-name">预训练任务</span><br><strong>自回归下一词预测</strong>：给前 n-1 个 token，预测第 n 个。训练目标 = 最小化全序列交叉熵</li>
-        <li><span class="metric-name">代表模型</span><br>GPT-2（1.5B）、GPT-3（175B）、LLaMA 系列、Mistral、Gemma、Claude</li>
-        <li><span class="metric-name">擅长任务</span><br>文本生成、对话、摘要、翻译、代码生成、推理——<strong>"生成"类任务</strong>，大一统路线</li>
-      </ul>
-      <p class="note">GPT 系是当前 LLM 主战场，用 <strong>指令微调（SFT）+ 人类偏好强化学习（RLHF / DPO）</strong> 把"补全文本"变成"跟人聊天"。</p>
-    </div>
-    <div class="card">
-      <h2>T5 / BART · Encoder-Decoder</h2>
-      <ul>
-        <li><span class="metric-name">架构</span><br>Encoder（全注意力）+ Decoder（因果掩码）两段，Decoder 额外有 <strong>Cross-Attention</strong> 看 Encoder 输出</li>
-        <li><span class="metric-name">预训练任务</span><br>T5：<strong>Span Denoising</strong> 随机盖住多段让模型生成；BART：文本加噪再还原（填空 / 删除 / 打乱顺序）</li>
-        <li><span class="metric-name">代表模型</span><br>T5（"Text-to-Text" 把所有 NLP 任务统一成"输入→输出"）、BART、mBART（多语言）、Whisper（语音→文本，也是 Encoder-Decoder）</li>
-        <li><span class="metric-name">擅长任务</span><br>翻译、摘要、问答、语音识别（Whisper）、图像描述——<strong>"输入→输出映射"类任务</strong></li>
-      </ul>
-      <p class="note">优势是输入输出长度可以不同（翻译 10 字 → 20 字），但训练比 Decoder-only 复杂、成本更高；GPT 大一统趋势下，小参数模型仍常用此架构。</p>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>三选一 · 如何挑架构？</h2>
+    <h2>Transformer 三大预训练流派</h2>
     <table>
-      <thead><tr><th>需求</th><th>选哪种</th><th>典型场景</th></tr></thead>
+      <thead>
+        <tr><th>架构类型</th><th>代表模型</th><th>注意力掩码</th><th>核心任务与擅长领域</th></tr>
+      </thead>
       <tbody>
-        <tr><td>只要"理解"、不要生成</td><td><strong>BERT 系</strong></td><td>情感分析、命名实体识别、向量数据库嵌入</td></tr>
-        <tr><td>开放生成、对话、代码、推理</td><td><strong>GPT 系</strong></td><td>Chat 类产品、写作助手、Copilot、通用 Agent</td></tr>
-        <tr><td>输入输出长度不同的映射</td><td><strong>T5 / BART 系</strong></td><td>翻译、摘要、语音识别、图像 caption</td></tr>
+        <tr>
+          <td><strong>Encoder-only</strong></td>
+          <td>BERT, RoBERTa</td>
+          <td>全注意力（互相可见）</td>
+          <td>掩码语言建模 (MLM)；擅长文本理解、分类、命名实体识别。</td>
+        </tr>
+        <tr>
+          <td><strong>Decoder-only</strong></td>
+          <td>GPT-3/4, LLaMA, Qwen</td>
+          <td>因果掩码（只能看前文）</td>
+          <td>自回归下一词预测；当前 LLM 主流，擅长开放式生成、对话与推理。</td>
+        </tr>
+        <tr>
+          <td><strong>Encoder-Decoder</strong></td>
+          <td>T5, BART, Whisper</td>
+          <td>双端独立 + 交叉注意力</td>
+          <td>去噪自编码 / 序列到序列映射；擅长翻译、摘要、语音识别。</td>
+        </tr>
       </tbody>
     </table>
-    <p class="note">当前行业趋势：大模型几乎清一色 Decoder-only（GPT-4、Claude、Gemini、LLaMA 3、Gemma）——自回归架构简单、扩展性好、预训练和部署成本最低。Encoder-Decoder 在 Whisper 这类多模态场景仍有不可替代性。</p>
   </div>
 
+
+  <!-- ==================== 模块四 ==================== -->
   <div class="mod-head" id="m4">
     <span class="mod-no">模块四</span>
-    <span class="mod-name">生成与运行</span>
+    <span class="mod-name">生成系统与运行调优</span>
   </div>
-  <p class="mod-goal">看懂一次生成要经过哪些环节，以及「训练」与「推断」的分工和可控的采样参数。</p>
-
-  <div class="card">
-    <h2>生成系统 · 六个环节</h2>
-    <svg viewBox="0 0 720 136" role="img" aria-label="生成系统六环节流水线：提示输入 → 语义编码 → 生成建模 → 采样控制 → 解码后处理 → 输出交付">
-      <path class="edge flow-arrow" d="M110 90 H128"/>
-      <path class="edge flow-arrow" d="M228 90 H246"/>
-      <path class="edge flow-arrow" d="M346 90 H364"/>
-      <path class="edge flow-arrow" d="M464 90 H482"/>
-      <path class="edge flow-arrow" d="M582 90 H600"/>
-
-      <g class="node" transform="translate(10,64)">
-        <rect class="node-box" width="100" height="52" rx="8"/>
-        <text class="node-title" x="50" y="23" text-anchor="middle">提示输入</text>
-        <text class="node-sub" x="50" y="41" text-anchor="middle">用户需求描述</text>
-      </g>
-      <g class="node" transform="translate(128,64)">
-        <rect class="node-box" width="100" height="52" rx="8"/>
-        <text class="node-title" x="50" y="23" text-anchor="middle">语义编码</text>
-        <text class="node-sub" x="50" y="41" text-anchor="middle">文本→潜向量</text>
-      </g>
-      <g class="node" transform="translate(246,64)">
-        <rect class="node-box" width="100" height="52" rx="8"/>
-        <text class="node-title" x="50" y="23" text-anchor="middle">生成建模</text>
-        <text class="node-sub" x="50" y="41" text-anchor="middle">扩散 / 自回归</text>
-      </g>
-      <g class="node" transform="translate(364,64)">
-        <rect class="node-box" width="100" height="52" rx="8"/>
-        <text class="node-title" x="50" y="23" text-anchor="middle">采样控制</text>
-        <text class="node-sub" x="50" y="41" text-anchor="middle">调节随机性</text>
-      </g>
-      <g class="node" transform="translate(482,64)">
-        <rect class="node-box" width="100" height="52" rx="8"/>
-        <text class="node-title" x="50" y="23" text-anchor="middle">解码后处理</text>
-        <text class="node-sub" x="50" y="41" text-anchor="middle">潜空间→像素</text>
-      </g>
-      <g class="node-focus" transform="translate(600,64)">
-        <rect class="node-box" width="100" height="52" rx="8"/>
-        <text class="node-title" x="50" y="23" text-anchor="middle">输出交付</text>
-        <text class="node-sub" x="50" y="41" text-anchor="middle">结果与反馈</text>
-      </g>
-    </svg>
-    <p class="note">读法：把「需求」变成「产物」的六步链路——前三步理解意图并生成内容，第四步决定随机程度，后两步把内部表示解码为可交付成品并收集反馈。文本、图像、语音系统的环节名称略有差异，骨架一致。</p>
-  </div>
+  <p class="mod-goal">掌握生成系统的六大流水线环节、训练与推断的分工、文本采样参数、扩散模型四大旋钮及生成模型四大家族。</p>
 
   <div class="grid2">
     <div class="card">
-      <h2>训练 Training · 循环</h2>
+      <h2>训练 Training vs 推断 Inference</h2>
       <ul>
-        <li><span class="metric-name">① 前向传播 Forward</span><br>输入过网络，算出预测结果</li>
-        <li><span class="metric-name">② 计算损失 Loss</span><br>预测与真实标签比较，量出误差</li>
-        <li><span class="metric-name">③ 反向传播 Backward</span><br>按链式法则求各参数的梯度</li>
-        <li><span class="metric-name">④ 更新参数 Update</span><br>优化器（SGD / Adam）按梯度调整权重</li>
+        <li><span class="metric-name">训练阶段</span>前向传播 → 计算损失 → 反向传播求梯度 → 优化器更新参数。耗时长、重算力。</li>
+        <li><span class="metric-name">推断阶段</span>冻结参数，只做前向计算输出结果。重延迟、低成本、常需量化与 KV 缓存优化。</li>
       </ul>
-      <p class="note">反复迭代直到损失收敛；需要大规模数据与算力，通常离线批量进行。</p>
     </div>
     <div class="card">
-      <h2>推断 Inference · 流程</h2>
+      <h2>自回归文本采样三参数</h2>
       <ul>
-        <li><span class="metric-name">输入 → 前向传播 → 输出</span><br>只用训练好的参数做一次前向计算，不更新权重</li>
-        <li><span class="metric-name">目标</span><br>低延迟、低成本、输出稳定</li>
-        <li><span class="metric-name">常见优化</span><br>量化、蒸馏、剪枝、KV 缓存、批处理</li>
+        <li><span class="metric-name">Temperature (温度)</span>调节概率分布平缓度。T 低趋于确定性，T 高增加随机创意。</li>
+        <li><span class="metric-name">Top-k / Top-p</span>从概率最高的 k 个词或累计概率达到 p 的候选集中抽样，过滤长尾噪声。</li>
       </ul>
-      <p class="note">训练一次、推断千万次——线上体验主要取决于推断的效率。</p>
     </div>
   </div>
 
-  <div class="card">
-    <h2>训练 vs 推断 · 对比</h2>
+  <div class="card" style="background:linear-gradient(135deg,var(--brand-soft) 0%,var(--surface) 70%)">
+    <h2>🎨 扩散模型推理四大旋钮（SD / Midjourney / Flux / Sora）</h2>
+    <div class="grid4" style="margin-top:12px;">
+      <div>
+        <div class="metric-name">① Seed 随机种子</div>
+        <p class="note">锁定初始噪声。相同 Seed + 参数 = 完美复现结果。</p>
+      </div>
+      <div>
+        <div class="metric-name">② Steps 采样步数</div>
+        <p class="note">去噪迭代密度。步数越多越精细，但耗时增加。</p>
+      </div>
+      <div>
+        <div class="metric-name">③ CFG 引导强度</div>
+        <p class="note">控制提示词遵循度。值过高会导致画面生硬、色彩过饱和。</p>
+      </div>
+      <div>
+        <div class="metric-name">④ Sampler 采样器</div>
+        <p class="note">数值积分算法（如 Euler, DPM++ 2M），决定每步更新轨迹。</p>
+      </div>
+    </div>
+  </div>
+
+  <details>
+    <summary>📦 点击展开：生成模型四大家族深度对比 (GMM vs VAE vs GAN vs Diffusion)</summary>
     <table>
-      <tr>
-        <th>维度</th>
-        <th>训练 Training</th>
-        <th>推断 Inference</th>
-      </tr>
-      <tr>
-        <th>核心目标</th>
-        <td>从数据中学出参数</td>
-        <td>用已有参数算出结果</td>
-      </tr>
-      <tr>
-        <th>参数更新</th>
-        <td>反向传播 + 优化器持续更新</td>
-        <td>冻结不变</td>
-      </tr>
-      <tr>
-        <th>数据需求</th>
-        <td>大批量、多轮迭代</td>
-        <td>单条或小批量输入</td>
-      </tr>
-      <tr>
-        <th>计算特点</th>
-        <td>高算力、耗时长、可离线</td>
-        <td>低延迟、在线、成本敏感</td>
-      </tr>
-      <tr>
-        <th>关键优化</th>
-        <td>分布式并行、混合精度</td>
-        <td>量化、蒸馏、KV 缓存</td>
-      </tr>
-      <tr>
-        <th>延迟要求</th>
-        <td>不敏感，重吞吐</td>
-        <td>敏感，重响应速度</td>
-      </tr>
-    </table>
-    <p class="note">一句话：训练是「学」，推断是「用」；训练贵在算力与数据，推断贵在延迟与成本。</p>
-  </div>
-
-  <div class="grid3">
-    <div class="card">
-      <h2>采样策略</h2>
-      <ul>
-        <li><span class="metric-name">贪心 Greedy</span><br>每步取概率最大的候选，最稳但易重复、缺创意</li>
-        <li><span class="metric-name">束搜索 Beam Search</span><br>并行保留多条候选路径择优，质量高但慢、偏保守</li>
-        <li><span class="metric-name">随机采样</span><br>按概率分布抽样，输出多样但可能跑题</li>
-      </ul>
-      <p class="note">确定性策略求稳，随机策略求变；随机程度由下面几个参数控制。</p>
-    </div>
-    <div class="card">
-      <h2>文本采样三参数（自回归模型）</h2>
-      <ul>
-        <li><span class="metric-name">Temperature 温度</span><br>缩放概率分布：T→0 趋于贪心（确定），T 越大分布越平、越随机</li>
-        <li><span class="metric-name">Top-k</span><br>只在概率最高的 k 个候选里抽样，砍掉长尾噪声</li>
-        <li><span class="metric-name">Top-p 核采样</span><br>从累计概率达到 p 的最小候选集里抽样，比 Top-k 更自适应</li>
-      </ul>
-      <p class="note">三者控制<strong>自回归文本生成</strong>（GPT / LLaMA / Qwen）的随机性，独立正交可自由组合。常用组合：温度 0.7 + Top-p 0.9（图像描述 / 创意写作）；温度 0 + Top-p 1.0（代码 / 结构化输出）。<br><strong>扩散模型（SD / MJ）不用这三个——扩散模型有自己的四大旋钮，见下方独立卡片。</strong></p>
-    </div>
-    <div class="card" style="grid-column:span 3;background:linear-gradient(135deg,var(--brand-soft) 0%,var(--surface) 65%)">
-      <h2>🔧 扩散模型四大旋钮 · Seed / Steps / CFG / Sampler</h2>
-      <p class="note" style="margin-top:0;">文生图 / 图生图 / 视频扩散模型（SDXL / Midjourney / Flux / Sora / Kling）在<strong>推理时</strong>最核心的四个可调参数。全部在推理阶段生效，<strong>不改变模型权重</strong>。</p>
-      <ul class="grid3" style="margin-top:10px">
-        <li>
-          <div class="metric-name" style="font-size:15px;color:#8a5a00">① Seed 随机种子</div><br>
-          <strong>作用</strong>：锁定扩散过程的起始噪声 → 相同 Seed + 相同其他参数 = 相同结果<br>
-          <strong>取值</strong>：32-bit 整数（0–2³¹−1），ComfyUI 支持 <code>-1</code> 表示每次随机<br>
-          <strong>调参</strong>：发现好结果 → 固定 Seed 复现 / 改其他参数微调；想换口味 → 改 Seed<br>
-          <strong>注意</strong>：同一 Seed + 同一模型 + 同一 Sampler 才保证一致，换模型或换 steps 就变
-        </li>
-        <li>
-          <div class="metric-name" style="font-size:15px;color:#8a5a00">② Steps 采样步数</div><br>
-          <strong>作用</strong>：决定扩散过程"去噪多少步"——从纯噪声到清晰图像的拆解密度<br>
-          <strong>取值</strong>：SD 1.5 常用 20–30 步，SDXL 20–40 步，Flux / Sora 更高<br>
-          <strong>权衡</strong>：<strong>少（15步）= 快但细节糊；多（40步）= 慢但精细</strong>；超过某阈值边际收益骤降<br>
-          <strong>技巧</strong>：先用 20 步看构图，好结果再升到 30 步出图（省一半时间）
-        </li>
-        <li>
-          <div class="metric-name" style="font-size:15px;color:#8a5a00">③ CFG Scale 引导强度</div><br>
-          <strong>全称</strong>：Classifier-Free Guidance —— 扩散模型<strong>独有</strong>的提示词控制力<br>
-          <strong>直觉</strong>：训练时模型一半 batch 喂提示（有条件）、一半不喂（无条件），CFG 就是把两者的预测<strong>拉开</strong>——值越大越"听提示"，越小越"自己发挥"<br>
-          <strong>公式</strong>：<code>ε_θ(z_t|c) + cfg_scale · (ε_θ(z_t|c) − ε_θ(z_t|∅))</code><br>
-          <strong>取值</strong>：<strong>图像 4–8</strong>（SDXL 默认 7），音视频 2–4（Sora / Kling 不宜太高）；过高（> 12）会生硬、色彩过饱和
-        </li>
-        <li>
-          <div class="metric-name" style="font-size:15px;color:#8a5a00">④ Sampler 采样器</div><br>
-          <strong>作用</strong>：去噪过程的<strong>数值积分算法</strong>——决定"每一步怎么更新噪声"<br>
-          <strong>家族</strong>：<br>
-          • <strong>Euler / Euler a</strong>：最常用，速度快质量好（SDXL 默认 Euler）<br>
-          • <strong>DPM++ 2M / DPM++ SDE</strong>：质量更高、步骤更少（15 步 ≈ Euler 30 步）<br>
-          • <strong>DDPM / DDIM</strong>：经典慢，现在很少用（DDIM 是 DDPM 的确定性变体）<br>
-          • <strong>UniPC</strong>：极快 5–10 步出图（适合实时预览）<br>
-          <strong>调参</strong>：一般 Euler / DPM++ 就够，UniPC 只用来快速试 Seed
-        </li>
-      </ul>
-      <p class="note" style="margin-top:14px">
-        <strong>四大旋钮的关系</strong>：<br>
-        • <strong>Seed</strong> 控制"初始原料"（噪声）<br>
-        • <strong>Sampler + Steps</strong> 控制"加工工艺"（去噪算法 + 迭代次数）<br>
-        • <strong>CFG</strong> 控制"按提示加工还是自由发挥"<br>
-        四者独立正交，组合起来定义一次扩散生成的完整轨迹。ComfyUI / Fooocus / Automatic1111 的每一张 PNG 都会把这四个值（+prompt +negative prompt）<strong>自动写进图片 metadata</strong>，用 Pillow 读 <code>Image.open(path).info</code> 就能拿到完整参数（这就是 <a href="#img-logger-skill">image-generation-logger</a> skill 的"可调参数"数据来源）。
-      </p>
-    </div>
-    <div class="card">
-      <h2>重复惩罚 Repetition Penalty</h2>
-      <p class="note" style="margin-top:0;">自回归模型天生容易陷入<strong>"复读机"模式</strong>——生成 "啦啦啦啦啦啦" 或 "我我我我"。重复惩罚就是在解码时给"已出现 token"的 logit 扣分，让模型"说点新的"。但它<strong>不改变模型权重</strong>，只是推理阶段的后处理。</p>
-      <ul>
-        <li><span class="metric-name">① Logits Repetition Penalty</span><br>HuggingFace / Transformers 默认实现：对已出现 token 的 logit 做缩放 <code>score = score / penalty</code>（score 为负时反过来 × penalty）。penalty 默认 1.0（关闭），<strong>1.1–1.3 常用</strong>。<br>问题：区分不了"重复一次"和"重复一百次"——同一个 token 出现一次和出现十次惩罚一样</li>
-        <li><span class="metric-name">② Frequency Penalty</span><br>按已出现次数线性扣分 <code>score −= freq_penalty × count</code>（OpenAI API 用）。<strong>只罚真重复</strong>：出现 1 次的 token 不影响，出现 3 次比出现 2 次罚得更多</li>
-        <li><span class="metric-name">③ Presence Penalty</span><br>只要出现过就固定扣分 <code>score −= presence_penalty × 𝟙[出现过]</code>（OpenAI API 用）。<strong>不管重复几次</strong>，出现一次就罚一次，常用于让模型"换个词"而不是"换个句法"（比如强迫模型换同义词）</li>
-      </ul>
-      <ul>
-        <li><span class="metric-name">三选一 · 怎么挑</span><br><code>Repetition penalty</code>（HF 生态主力，一个参数管一切，但粒度粗）→ <code>Frequency + Presence</code> 组合（OpenAI 生态，<strong>Presence 决定是否换词、Frequency 决定罚多狠</strong>，粒度更细、可控性更好）</li>
-        <li><span class="metric-name">应用建议</span><br>默认都 0 / 1.0（关闭）；轻微抑制复读：Repetition penalty 1.1 / Frequency 0.1 + Presence 0.1；<strong>不要同时叠太高</strong>（> 1.3 或 > 0.5），会破坏流畅度、让模型开始回避常用词甚至语义断裂</li>
-        <li><span class="metric-name">其他参数</span><br><code>max_tokens</code> 限制生成长度；<code>Stop</code> 命中停止符提前结束（GPT 系列）；<strong>扩散模型四大旋钮（Seed / Steps / CFG / Sampler）</strong>详见上方独立卡片</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="card" id="gen-models">
-    <h2>生成模型四大家族 · 谁比谁好？</h2>
-    <p class="note" style="margin-top:0;">Transformer 自回归（GPT 系列）只是生成模型的<strong>一条路线</strong>。历史上还有四条独立发展的路线，核心区别在于：<strong>如何把潜空间（z）映射到数据空间（x）</strong>。</p>
-    <svg viewBox="0 0 720 110" role="img" aria-label="四种生成模型对比：GMM（直接拟合密度）→ VAE（编码器+解码器，潜空间采样）→ GAN（生成器+判别器对抗）→ Diffusion（逐步加噪再逐步去噪）">
-      <!-- GMM -->
-      <g class="node" transform="translate(12,28)">
-        <rect class="node-box" width="156" height="54" rx="6"/>
-        <text class="node-title" x="78" y="22" text-anchor="middle" font-size="13px">① GMM</text>
-        <text class="node-sub"  x="78" y="40" text-anchor="middle" font-size="11px">直接拟合数据密度</text>
-        <text class="node-sub"  x="78" y="53" text-anchor="middle" font-size="10px">P(x) = Σ πₖ N(x|μₖ, Σₖ)</text>
-      </g>
-      <text class="node-sub" x="90" y="100" text-anchor="middle" font-size="11px">2000s · 经典</text>
-      <!-- arrow -->
-      <path class="edge flow-arrow" d="M170 55 H 200"/>
-      <!-- VAE -->
-      <g class="node" transform="translate(202,28)">
-        <rect class="node-box" width="112" height="54" rx="6"/>
-        <text class="node-title" x="56" y="22" text-anchor="middle" font-size="13px">② VAE</text>
-        <text class="node-sub"  x="56" y="40" text-anchor="middle" font-size="11px">Enc → z → Dec</text>
-        <text class="node-sub"  x="56" y="53" text-anchor="middle" font-size="10px">Kingma 2013</text>
-      </g>
-      <text class="node-sub" x="258" y="100" text-anchor="middle" font-size="11px">2013 · 概率潜变量</text>
-      <!-- arrow -->
-      <path class="edge flow-arrow" d="M314 55 H 344"/>
-      <!-- GAN -->
-      <g class="node" transform="translate(346,28)">
-        <rect class="node-box" width="124" height="54" rx="6"/>
-        <text class="node-title" x="62" y="22" text-anchor="middle" font-size="13px">③ GAN</text>
-        <text class="node-sub"  x="62" y="40" text-anchor="middle" font-size="11px">G ↔ D 对抗</text>
-        <text class="node-sub"  x="62" y="53" text-anchor="middle" font-size="10px">Goodfellow 2014</text>
-      </g>
-      <text class="node-sub" x="408" y="100" text-anchor="middle" font-size="11px">2014 · 对抗训练</text>
-      <!-- arrow -->
-      <path class="edge flow-arrow" d="M470 55 H 500"/>
-      <!-- Diffusion -->
-      <g class="node-focus" transform="translate(502,22)">
-        <rect class="node-box" width="206" height="66" rx="6"/>
-        <text class="node-title" x="103" y="22" text-anchor="middle" font-size="13px">④ Diffusion · 当前王者</text>
-        <text class="node-sub"  x="103" y="42" text-anchor="middle" font-size="11px">逐步加噪 → 逐步去噪</text>
-        <text class="node-sub"  x="103" y="56" text-anchor="middle" font-size="10px">DDPM 2020 · SD/MJ 2022</text>
-        <text class="node-sub"  x="103" y="68" text-anchor="middle" font-size="10px">质量最好 · 生成慢</text>
-      </g>
-      <text class="node-sub" x="605" y="100" text-anchor="middle" font-size="11px">2020+ · 逐步去噪</text>
-    </svg>
-    <table style="margin-top:10px;">
-      <thead><tr><th>路线</th><th>代表</th><th>生成质量</th><th>训练难度</th><th>生成速度</th><th>当前地位</th></tr></thead>
+      <thead>
+        <tr><th>模型路线</th><th>核心思想</th><th>代表模型</th><th>生成质量</th><th>训练稳定性</th><th>当前地位</th></tr>
+      </thead>
       <tbody>
-        <tr><td>GMM</td><td>-</td><td>差（太简单）</td><td>简单</td><td>快</td><td>理论基石，已淘汰</td></tr>
-        <tr><td>VAE</td><td>-</td><td>中（模糊）</td><td>中等</td><td>快</td><td>理论基础，实践少</td></tr>
-        <tr><td>GAN</td><td>StyleGAN / CycleGAN</td><td>好但不稳定</td><td>难（模式崩塌）</td><td>快</td><td>图像迁移任务仍用</td></tr>
-        <tr class="good"><td><strong>Diffusion</strong></td><td><strong>SDXL / Midjourney / Sora</strong></td><td><strong>顶尖</strong></td><td>中（稳定训练）</td><td>慢（多步）</td><td><strong>图像/视频王者</strong></td></tr>
+        <tr><td><strong>GMM</strong></td><td>直接拟合多高斯概率密度</td><td>-</td><td>差（过于简单）</td><td>高</td><td>理论基石，已基本淘汰</td></tr>
+        <tr><td><strong>VAE</strong></td><td>编码器 → 连续潜空间 z → 解码</td><td>-</td><td>中（容易模糊）</td><td>高</td><td>潜空间连续，适合插值与压缩</td></tr>
+        <tr><td><strong>GAN</strong></td><td>生成器与判别器博弈对抗</td><td>StyleGAN, CycleGAN</td><td>好</td><td>差（易发生模式崩塌）</td><td>图像域迁移任务仍在使用</td></tr>
+        <tr class="good"><td><strong>Diffusion</strong></td><td>逐步加噪声并学习逆向去噪</td><td>SDXL, Midjourney, Sora</td><td><strong>顶尖</strong></td><td>高（稳定）</td><td><strong>当前图像与视频生成绝对王者</strong></td></tr>
       </tbody>
     </table>
-  </div>
+  </details>
 
-  <div class="grid4">
-    <div class="card">
-      <h2>GMM · 高斯混合模型</h2>
-      <ul>
-        <li><span class="metric-name">思想</span><br>假设数据分布是 <strong>K 个高斯分布的加权和</strong>：<code>P(x) = Σ πₖ N(x|μₖ, Σₖ)</code></li>
-        <li><span class="metric-name">训练</span><br>EM 算法（E 步估计每个样本属于哪个簇，M 步更新 μ/Σ/π）</li>
-        <li><span class="metric-name">生成方式</span><br>先按 π 抽一个簇 k，再从 N(μₖ, Σₖ) 里抽点</li>
-        <li><span class="metric-name">致命局限</span><br>高斯分布太简单，拟合不了真实图像/文本的复杂分布——MNIST 手写数字上都糊，更别说 ImageNet</li>
-      </ul>
-      <p class="note">GMM 是第一个可训练的概率生成模型，理论基石意义远大于实践意义——VAE 的变分下界就是从 GMM 的对数似然推导出来的。</p>
-    </div>
-    <div class="card">
-      <h2>VAE · 变分自编码器</h2>
-      <ul>
-        <li><span class="metric-name">思想</span><br>Encoder 把数据 x 编码成潜空间 z（不是固定向量，是<strong>均值 μ + 方差 σ²</strong>）；Decoder 把 z 还原回 x</li>
-        <li><span class="metric-name">训练目标</span><br><strong>ELBO = 重构损失 + KL 散度</strong>——重构项强迫还原，KL 项强迫潜空间 z ~ N(0,1)（整齐可采样）</li>
-        <li><span class="metric-name">Reparameterization Trick</span><br>让 z = μ + σ·ε（ε ~ N(0,1)），让梯度能穿过采样操作反传回 Encoder（不然无法端到端训练）</li>
-        <li><span class="metric-name">局限</span><br>优化 ELBO 时模型倾向于把 z 变"软"——生成的图像<strong>模糊</strong>，因为 KL 项让潜空间太规整，丢失了细节</li>
-      </ul>
-      <p class="note">VAE 虽然生成模糊，但潜空间 z 是<strong>有结构的连续空间</strong>——插值 z₁ 和 z₂ 会得到平滑过渡的生成结果，适合做风格迁移、数据增强。</p>
-    </div>
-    <div class="card">
-      <h2>GAN · 生成对抗网络</h2>
-      <ul>
-        <li><span class="metric-name">思想</span><br>两个网络<strong>博弈</strong>：G（Generator）从噪声 z 生成假样本；D（Discriminator）判别真/假。G 骗 D，D 抓 G，对抗中进化</li>
-        <li><span class="metric-name">训练目标</span><br><code>min_G max_D V(D,G) = E[log D(x)] + E[log(1 − D(G(z)))]</code>，G 和 D 的 loss 互相打架</li>
-        <li><span class="metric-name">代表作</span><br>DCGAN（CNN 版 GAN）、StyleGAN（可控风格）、CycleGAN（无配对图像迁移：马↔斑马、夏天↔冬天）</li>
-        <li><span class="metric-name">两大顽疾</span><br>① <strong>模式崩塌</strong>：G 学会只生成 D 最容易上当的那几种样本，放弃多样性<br>② <strong>训练不稳定</strong>：G 和 D 的 loss 谁胜谁负不可预测</li>
-      </ul>
-      <p class="note">GAN 的<strong>生成质量一度是最好的</strong>（StyleGAN2 生成的人脸肉眼难辨真假），但 2022 年之后被 Diffusion 彻底超越，现在主要在图像迁移（CycleGAN 类）领域还有应用。</p>
-    </div>
-    <div class="card">
-      <h2>Diffusion · 扩散模型</h2>
-      <ul>
-        <li><span class="metric-name">思想</span><br>训练时：给图像<strong>逐步加高斯噪声</strong>（Forward 过程，T 步），直到变成纯噪声；然后训练一个 U-Net 学会<strong>逐步去噪</strong>（Reverse 过程）</li>
-        <li><span class="metric-name">为什么这么强</span><br>① 训练目标简单（就是预测每步噪声 ε），稳定<br>② Reverse 每一步<strong>条件</strong>了上一步（不是一次性从噪声跳到图像），细节好<br>③ **Classifier-Free Guidance** 让提示词控制力拉满</li>
-        <li><span class="metric-name">关键改进</span><br>DDPM 2020（奠基）→ DDIM（引入步长跳过，可少步生成）→ LCM（一步逼近，从 50 步压到 4 步）→ SD3 / Flux（Flow Matching，更自然的轨迹）</li>
-        <li><span class="metric-name">代价</span><br>生成慢（SD 1.5 默认 20–50 步 U-Net 推理），是 GAN 的 10–50 倍；靠 LCM / Flow Matching / CFG 压缩推理正在变快</li>
-      </ul>
-      <p class="note">Diffusion 现在是<strong>图像生成绝对王者</strong>——SDXL / Midjourney / DALL·E 3 / Sora（视频）全是扩散路线。文本生成仍是 GPT 式自回归，因为 token 是离散的，扩散更适合连续空间（图像像素、音频波形）。</p>
-    </div>
-  </div>
 
-  <div class="card" id="gmm-deep">
-    <h2>GMM 深入 · 三个参数、EM 算法与采样</h2>
-    <svg viewBox="0 0 720 250" role="img" aria-label="GMM 示意：三个高斯分量按权重叠加成混合分布">
-      <rect class="node-box" x="60" y="26" width="600" height="192" rx="10"/>
-      <text x="72" y="46" font-size="11" style="fill:var(--brand-strong);font-family:var(--font-mono)">P(x) = π₁N(μ₁,Σ₁) + π₂N(μ₂,Σ₂) + π₃N(μ₃,Σ₃)</text>
-
-      <ellipse cx="200" cy="110" rx="66" ry="38" transform="rotate(-18 200 110)" style="fill:#0AB861;fill-opacity:.10;stroke:#0AB861;stroke-opacity:.55"/>
-      <ellipse cx="330" cy="170" rx="58" ry="30" transform="rotate(12 330 170)" style="fill:#EA580C;fill-opacity:.10;stroke:#EA580C;stroke-opacity:.55"/>
-      <ellipse cx="540" cy="100" rx="84" ry="46" transform="rotate(-8 540 100)" style="fill:#2563EB;fill-opacity:.10;stroke:#2563EB;stroke-opacity:.55"/>
-
-      <circle cx="176" cy="96" r="3" style="fill:#0AB861"/><circle cx="208" cy="112" r="3" style="fill:#0AB861"/><circle cx="228" cy="94" r="3" style="fill:#0AB861"/><circle cx="190" cy="128" r="3" style="fill:#0AB861"/><circle cx="162" cy="118" r="3" style="fill:#0AB861"/><circle cx="216" cy="128" r="3" style="fill:#0AB861"/>
-      <circle cx="312" cy="162" r="3" style="fill:#EA580C"/><circle cx="336" cy="174" r="3" style="fill:#EA580C"/><circle cx="352" cy="162" r="3" style="fill:#EA580C"/><circle cx="318" cy="182" r="3" style="fill:#EA580C"/><circle cx="344" cy="186" r="3" style="fill:#EA580C"/>
-      <circle cx="510" cy="84" r="3" style="fill:#2563EB"/><circle cx="546" cy="96" r="3" style="fill:#2563EB"/><circle cx="566" cy="74" r="3" style="fill:#2563EB"/><circle cx="528" cy="112" r="3" style="fill:#2563EB"/><circle cx="572" cy="114" r="3" style="fill:#2563EB"/><circle cx="558" cy="106" r="3" style="fill:#2563EB"/>
-
-      <text class="node-sub" x="200" y="168" font-size="11" text-anchor="middle">π₁ = 0.40</text>
-      <text class="node-sub" x="330" y="214" font-size="11" text-anchor="middle">π₂ = 0.35</text>
-      <text class="node-sub" x="540" y="160" font-size="11" text-anchor="middle">π₃ = 0.25</text>
-    </svg>
-    <p class="note">读法：每个椭圆是一个高斯分量（Σ 决定它的形状与朝向），π 决定它的权重，三者叠加得到整体密度 P(x)。数据点越密的地方，说明该分量的 μ 附近「负责」解释这些点。</p>
-  </div>
-
-  <div class="grid3">
-    <div class="card">
-      <h2>三要素：π / μ / Σ</h2>
-      <ul>
-        <li><span class="metric-name">π 混合权重</span><br>每个分量占多大比例，满足 <code>Σπₖ = 1</code>；相当于「先选哪个高斯」的先验</li>
-        <li><span class="metric-name">μ 均值向量</span><br>决定椭圆中心——这个分量「住在哪里」</li>
-        <li><span class="metric-name">Σ 协方差矩阵</span><br>决定椭圆的<strong>形状、朝向、大小</strong>：full（任意椭圆）/ diagonal（轴对齐）/ spherical（各向同性圆）</li>
-        <li><span class="metric-name">和 K-means 的根本差别</span><br>K-means 只能是「等半径球 + 硬分配」；GMM 的 Σ 可学习，簇能拉长、倾斜</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h2>EM 算法 · 两阶段迭代</h2>
-      <ul>
-        <li><span class="metric-name">E 步（算责任度）</span><br><code>γᵢₖ = πₖN(xᵢ|μₖ,Σₖ) / Σⱼ πⱼN(xᵢ|μⱼ,Σⱼ)</code>：每个样本以多大概率属于第 k 个分量（软归属）</li>
-        <li><span class="metric-name">M 步（更新参数）</span><br>用 γ 加权重新计算 π / μ / Σ，相当于「按责任度重新投票」</li>
-        <li><span class="metric-name">性质</span><br>每轮迭代<strong>对数似然单调不减</strong>；但只能收敛到<strong>局部最优</strong>，实践中要多次随机初始化取最好的</li>
-        <li><span class="metric-name">K 怎么定</span><br>BIC / AIC 或肘部法；K 太小欠拟合，太大会用一堆高斯去「记住」噪声（过拟合）</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h2>生成与应用</h2>
-      <ul>
-        <li><span class="metric-name">采样两步</span><br>① 按 π 抽一个分量 k ② 从 N(μₖ, Σₖ) 抽一个点——这就是 GMM 的「生成」</li>
-        <li><span class="metric-name">密度估计</span><br>输出 <code>P(x)</code> 可直接当异常检测分数：低密度区 = 异常</li>
-        <li><span class="metric-name">软聚类</span><br>给出归属概率而非硬标签，适合边界模糊的场景（用户分群、图像分割）</li>
-        <li><span class="metric-name">经典落地</span><br>语音识别的 GMM-HMM 声学模型（深度学习前的主流）、说话人识别、遥感 / 医学图像分割</li>
-        <li><span class="metric-name">与嵌入空间的关系</span><br>把嵌入向量当数据点、用 GMM 拟合其密度：即向量库里的软聚类 / 去重 / 异常检测——<strong>嵌入空间给几何，GMM 给概率</strong></li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>GMM vs K-means · 差在哪</h2>
-    <table>
-      <thead><tr><th>对比项</th><th>K-means</th><th>GMM</th></tr></thead>
-      <tbody>
-        <tr><td>归属方式</td><td>硬分配（0 / 1）</td><td>软分配（概率 γ）</td></tr>
-        <tr><td>簇形状</td><td>等半径球</td><td>任意椭圆（Σ 可学习）</td></tr>
-        <tr><td>优化目标</td><td>最小化簇内平方和</td><td>最大化对数似然</td></tr>
-        <tr><td>输出</td><td>簇标签</td><td>密度 P(x) + 归属概率</td></tr>
-        <tr><td>典型用途</td><td>聚类、向量量化</td><td>聚类 + 密度估计 + 生成 + 异常检测</td></tr>
-      </tbody>
-    </table>
-    <p class="note">GMM 的「致命局限」也正是 VAE 的起点：真实数据分布远比 K 个高斯复杂。把<strong>离散的簇编号换成连续潜变量 z</strong>、再用神经网络参数化编码/解码，就得到 VAE；把「一次采样」换成「逐步去噪」，就走向 Diffusion。</p>
-  </div>
-
-  <div class="card">
-    <h2>生成路线图 · 到底用哪个？</h2>
-    <table>
-      <thead><tr><th>任务</th><th>首选路线</th><th>原因</th></tr></thead>
-      <tbody>
-        <tr><td>文本生成 / 对话 / 代码</td><td><strong>自回归 Transformer</strong></td><td>token 是离散的，扩散/GAN 处理离散序列很别扭</td></tr>
-        <tr><td>图像生成</td><td><strong>Diffusion</strong></td><td>质量、可控性、多样性全面碾压 GAN/VAE</td></tr>
-        <tr><td>图像迁移（马↔斑马）</td><td><strong>GAN（CycleGAN）</strong></td><td>不需要成对训练数据，Diffusion 做这类任务更重</td></tr>
-        <tr><td>向量压缩 / 潜空间插值</td><td><strong>VAE</strong></td><td>潜空间连续且有语义结构（如 StyleGAN 的风格插值）</td></tr>
-        <tr><td>音频 / 视频生成</td><td><strong>Diffusion / Flow Matching</strong></td><td>连续时空信号，扩散天然适合（Sora / Stable Audio）</td></tr>
-      </tbody>
-    </table>
-    <p class="note">一个大趋势：Diffusion 的"逐步去噪"思想正在向其他领域渗透——语音合成（VITS / Fish-Speech 用 Flow Matching）、分子生成、甚至数学推理都在用类似思路。未来几年可能看到 **Flow Matching 统一框架**（Diffusion 的更优雅形式）覆盖连续数据生成的几乎所有场景。</p>
-  </div>
-
+  <!-- ==================== 模块五 ==================== -->
   <div class="mod-head" id="m5">
     <span class="mod-no">模块五</span>
-    <span class="mod-name">模型评估</span>
+    <span class="mod-name">模型评估、Scaling Law 与长尾偏差</span>
   </div>
-  <p class="mod-goal">掌握混淆矩阵与四大指标，学会判断一个模型「好不好」；理解 Scaling Law —— 为什么大模型会涌现能力。</p>
-
-  <div class="card" id="scaling-law">
-    <h2>Scaling Law · 缩放定律</h2>
-    <svg viewBox="0 0 720 300" role="img" aria-label="Scaling Law 幂律曲线：横轴 log 参数规模，纵轴 loss，loss 随参数规模增大而直线下降；到约 10B 参数处出现涌现跃变">
-      <!-- 坐标 -->
-      <line x1="70" y1="260" x2="680" y2="260" class="edge" stroke-width="1"/>
-      <line x1="70" y1="260" x2="70"  y2="30"  class="edge" stroke-width="1"/>
-      <!-- 轴标签 -->
-      <text class="node-sub" x="375" y="285" text-anchor="middle">log₁₀ 模型参数规模 N</text>
-      <text class="node-sub" x="30"   y="145" text-anchor="middle" transform="rotate(-90 30 145)">Loss (交叉熵)</text>
-      <!-- 刻度 -->
-      <text class="node-sub" x="70"  y="275" text-anchor="middle">10⁶</text>
-      <text class="node-sub" x="223" y="275" text-anchor="middle">10⁹</text>
-      <text class="node-sub" x="375" y="275" text-anchor="middle">10¹²</text>
-      <text class="node-sub" x="527" y="275" text-anchor="middle">10¹⁵</text>
-      <!-- 纵刻度 -->
-      <text class="node-sub" x="55" y="45"  text-anchor="end">高</text>
-      <text class="node-sub" x="55" y="260" text-anchor="end">低</text>
-
-      <!-- 幂律直线（平滑下降） -->
-      <path class="edge" stroke="var(--accent)" stroke-width="2.5" fill="none"
-            d="M90 230 Q 180 215, 223 205 Q 290 188, 320 178 Q 348 168, 360 163 Q 380 153, 400 143 Q 430 128, 460 115 Q 500 98, 560 78 Q 620 58, 670 48"/>
-      <!-- 幂律虚线延伸（外推区） -->
-      <path class="edge" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 4" fill="none"
-            d="M670 48 L 695 42"/>
-
-      <!-- 涌现跃变区：在 10¹² 附近 loss 突然下降（红线急转） -->
-      <path stroke="rgb(251,146,60)" stroke-width="3" fill="none"
-            d="M360 163 Q 380 140, 410 118"/>
-      <!-- 跃变点圆点 -->
-      <circle cx="360" cy="163" r="5" fill="var(--accent)"/>
-      <circle cx="410" cy="118" r="6" fill="rgb(251,146,60)"/>
-
-      <!-- 标注 -->
-      <text class="node-title" x="165" y="175" font-size="14px">幂律区 · 稳步下降</text>
-      <text class="node-title" x="290" y="160" font-size="14px">Loss ∝ N^-α</text>
-      <text class="node-title" x="480" y="100" font-size="14px" fill="rgb(251,146,60)">涌现跃变区</text>
-      <text class="node-sub" x="480" y="118" fill="rgb(251,146,60)">新能力突然出现</text>
-      <text class="node-sub" x="360" y="35" text-anchor="middle">GPT-3 91B · 会做算术</text>
-      <text class="node-sub" x="410" y="35" text-anchor="middle">GPT-3 175B · 会推理</text>
-
-      <!-- 三个维度：参数 N、数据 D、计算 C 示意图 -->
-      <g transform="translate(580, 220)">
-        <rect class="node-box" width="100" height="40" rx="6"/>
-        <text class="node-sub" x="50" y="17" text-anchor="middle">三维共同决定 Loss</text>
-        <text class="node-sub" x="50" y="31" text-anchor="middle">N↑ D↑ C↑ ⇒ Loss↓</text>
-      </g>
-    </svg>
-    <p class="note">读法：log–log 坐标下 <strong>Loss 随模型大小线性下降</strong>——模型参数 ×10，Loss 就稳定降一个固定比例（幂律关系）。但到某个规模阈值，曲线会<strong>突然出现一个急转下折</strong>——这就是涌现能力，大模型"突然会了"以前不会的事（GPT-3 91B 突然能做 3 位数加减法，GPT-3 175B 突然能做 few-shot 推理）。</p>
-  </div>
+  <p class="mod-goal">理解大模型涌现能力的 Scaling Law、三条优化路径、长尾分布、标注偏差以及分类评估的核心混淆矩阵与指标。</p>
 
   <div class="grid3">
     <div class="card">
-      <h2>Scaling Law · 核心</h2>
+      <h2>Scaling Law 缩放定律</h2>
+      <p class="def">Loss 随模型参数 N、数据 D、算力 C 的增大呈<strong>幂律下降</strong>。</p>
+      <p class="note">当规模跨过特定阈值时，模型会突然涌现出原本不具备的高级推理与工具调用能力（涌现跃变）。</p>
+    </div>
+    <div class="card">
+      <h2>三条同等投入优化路径</h2>
       <ul>
-        <li><span class="metric-name">提出</span><br>OpenAI 2020（Kaplan et al.），在 GPT-3 论文之前，先发现<strong>"模型规模 → 性能"存在可预测的幂律</strong></li>
-        <li><span class="metric-name">三个维度</span><br>① 参数规模 <strong>N</strong>（Transformer 层数 × 隐藏维度²）<br>② 训练 tokens <strong>D</strong>（训练数据量）<br>③ 训练算力 <strong>C</strong>（FLOPs，≈ 6 × N × D）</li>
-        <li><span class="metric-name">幂律公式</span><br><code>Loss ≈ k · N^(-α)</code>（α ≈ 0.07），参数每 <strong>×100</strong>，Loss 降约 30%</li>
-        <li><span class="metric-name">意义</span><br>在训练前就能<strong>预测</strong>"给多少算力、喂多少数据、造多大模型，能到什么 Loss"——这是大模型研发的"工程路线图"</li>
+        <li><span class="metric-name">① Data 路径</span>去重与清洗高质量数据（数据质量比规模更重要）。</li>
+        <li><span class="metric-name">② Architecture</span>MoE 混合专家、Flash Attention 等架构创新。</li>
+        <li><span class="metric-name">③ Compute</span>混合精度训练、INT4 量化与 KV 缓存。</li>
       </ul>
     </div>
     <div class="card">
-      <h2>Chinchilla 修正 · 数据不足陷阱</h2>
+      <h2>长尾分布与标注偏差</h2>
       <ul>
-        <li><span class="metric-name">问题</span><br>Kaplan 原始 Scaling Law 下，GPT-3 175B 的训练数据量 D ≈ 500B tokens，<strong>数据不够</strong>——模型还没吃腻</li>
-        <li><span class="metric-name">Chinchilla Law</span><br>Google 2022 修正：<strong>最优数据量 D ≈ 20 × N</strong>（即 tokens 数应 ≈ 参数规模 ×20）</li>
-        <li><span class="metric-name">例子</span><br>Chinchilla 70B 参数，喂了 <strong>1.4T tokens</strong>（不是 GPT-3 的 500B）。结果比 GPT-3 175B 小一半，但性能<strong>全面超过</strong></li>
-        <li><span class="metric-name">后续影响</span><br>LLaMA 2 70B 喂了 2T tokens，Mistral 7B 喂了 5T——<strong>"数据比参数更重要"</strong> 成为共识</li>
+        <li><span class="metric-name">长尾分布</span>真实数据呈幂律分布，头部占多数，尾部样本极少。</li>
+        <li><span class="metric-name">标注偏差</span>系统性错标会导致模型学到标注者的偏见，而非真实规律。</li>
       </ul>
-    </div>
-    <div class="card">
-      <h2>涌现能力 Emergent Ability</h2>
-      <ul>
-        <li><span class="metric-name">定义</span><br>某个任务在小模型上<strong>完全不会</strong>，到了某个规模阈值<strong>突然能做</strong>——不是渐进变好，是<strong>突变</strong></li>
-        <li><span class="metric-name">典型例子</span><br>• GPT-3 91B：突然会做 <strong>3 位数加减法</strong><br>• PaLM 540B：突然会做 <strong>思维链推理（CoT）</strong><br>• LLaMA 3 405B：突然能稳定 <strong>工具调用</strong></li>
-        <li><span class="metric-name">为什么会涌现</span><br>尚无定论——候选解释包括：内部形成"子模块"、任务被拆成更小的子任务、Transformer 层突然学会组合模式</li>
-        <li><span class="metric-name">代价现实</span><br>训练算力 <code>C ≈ 6ND</code>：GPT-3 175B 训练花了 <strong>3.14 × 10²³ FLOPs</strong>，电费估计 <strong>500 万美元级</strong>，需要数千张 A100 跑数月</li>
-      </ul>
-      <p class="note">不是所有任务都会涌现——简单任务（情感分类）单调渐进提升；只有需要<strong>组合推理</strong>、<strong>多步逻辑</strong>的任务才会涌现。</p>
-    </div>
-  </div>
-
-  <div class="card" id="optimize-paths">
-    <h2>三条优化路径 · 同等投入，三选一</h2>
-    <p class="note" style="margin-top:0;">Scaling Law 说 Loss ∝ N^-α —— 但如果<strong>不增加总 FLOPs</strong>，也能让模型更强。业界公认三条优化路径，各自独立、可以叠加。</p>
-    <svg viewBox="0 0 720 120" role="img" aria-label="三条优化路径三角：Data 数据质量 → Architecture 架构改进 → Compute 算力优化，三者独立正交">
-      <defs>
-        <marker id="opt-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
-          <path class="arrow-head" d="M0 0 L8 4 L0 8 Z"/>
-        </marker>
-      </defs>
-      <!-- 中间三角核心节点 -->
-      <g class="node-focus" transform="translate(260,44)">
-        <rect class="node-box" width="200" height="32" rx="16"/>
-        <text class="node-title" x="100" y="22" text-anchor="middle" font-size="14px">同等 Loss 下 FLOPs ↓</text>
-      </g>
-      <!-- 三条路径箭头 -->
-      <path class="edge flow-arrow" d="M460 60 H 490"/>
-      <path class="edge flow-arrow" d="M260 60 L 180 60"/>
-      <path class="edge flow-arrow" d="M360 76 L 360 100"/>
-      <!-- 三个终点节点 -->
-      <g class="node" transform="translate(490,44)">
-        <rect class="node-box" width="120" height="32" rx="6"/>
-        <text class="node-title" x="60" y="22" text-anchor="middle" font-size="13px">① Data 数据</text>
-      </g>
-      <g class="node" transform="translate(40,44)">
-        <rect class="node-box" width="120" height="32" rx="6"/>
-        <text class="node-title" x="60" y="22" text-anchor="middle" font-size="13px">② Architecture 架构</text>
-      </g>
-      <g class="node" transform="translate(300,100)">
-        <rect class="node-box" width="120" height="20" rx="4"/>
-        <text class="node-title" x="60" y="14" text-anchor="middle" font-size="12px">③ Compute 算力</text>
-      </g>
-    </svg>
-  </div>
-
-  <div class="grid3">
-    <div class="card">
-      <h2>① Data 路径 · 数据比参数更值钱</h2>
-      <ul>
-        <li><span class="metric-name">去重 Deduplication</span><br>网页爬取的 Common Crawl 有 <strong>~50% 重复</strong>——MinHash LSH 去重后，同等数据量下 Loss 降 ~20%</li>
-        <li><span class="metric-name">质量过滤</span><br>低质量文本（垃圾页、乱码、广告）严重拖累模型。用质量打分模型（如 CCNet、RedPajama）筛选，**top-1% 高质量数据 > 10× 低质量数据**</li>
-        <li><span class="metric-name">合成数据 Synthetic Data</span><br>让大模型给小模型造训练数据（知识蒸馏），或用 GPT-4 生成高质量代码/数学样本喂 LLaMA 2 / Qwen，<strong>1B 合成数据 ≈ 50B 原始网页数据</strong></li>
-        <li><span class="metric-name">数据配方</span><br>不是所有数据都等量混合——代码 / 数学 / 多语言 / 通用网页各占多少比例，不同配方在同一架构下性能差 <strong>10–30%</strong></li>
-      </ul>
-      <p class="note">Data 路径是<strong>最便宜</strong>的优化——不需要改架构、不需要加卡，清洗数据就能拿到同等 FLOPs 下 15–30% 的性能提升。Chinchilla、LLaMA 2、Mistral 都是靠这条路径起飞的。</p>
-    </div>
-    <div class="card">
-      <h2>② Architecture 路径 · 架构改进</h2>
-      <ul>
-        <li><span class="metric-name">MoE 混合专家</span><br>每次只激活 <strong>64 专家中的 4 个</strong>（Switch Transformer / Mixtral），总参数量 ×10 但激活参数量不变，FLOPs 几乎不增而模型容量暴涨</li>
-        <li><span class="metric-name">Flash Attention</span><br>注意力层用<strong>分块 + HBM 友好调度</strong>，把 O(n²) 显存读写砍到 O(n)——速度 ×3、显存 ↓ 60%，成为事实标准</li>
-        <li><span class="metric-name">SwiGLU / RMSNorm / RoPE / GQA</span><br>小改动大收益：SwiGLU 激活比 ReLU 好 ~1%、RMSNorm 比 LayerNorm 稳、RoPE 位置编码可泛化到超长序列、GQA 把 KV 头数砍到 Q 的 1/8（Mistral 7B 用的）</li>
-        <li><span class="metric-name">长上下文</span><br>GPT-4 Turbo 128K、Claude 3 200K、Gemini 2M——RoPE + YaRN 外推让长窗口训练成为可能，等价于"让模型吃得更远"</li>
-      </ul>
-      <p class="note">Architecture 路径是<strong>创新最密集</strong>的，每 6 个月就有一个新 trick 被淘汰。MoE 是当前大模型（GPT-4o、Claude 3.5 Sonnet）的主力架构。</p>
-    </div>
-    <div class="card">
-      <h2>③ Compute 路径 · 训练 + 推理双优化</h2>
-      <ul>
-        <li><span class="metric-name">训练端</span><br>• 混合精度 FP16 / BF16 把 FLOPs 减半<br>• ZeRO-3 / FSDP 把参数量分摊到多张卡，支持单机 70B 训练<br>• 累积 + 梯度检查点，用显存换 batch size</li>
-        <li><span class="metric-name">推理端 · 量化</span><br>把 FP16 权重缩到 <strong>INT8 / INT4 / even INT3</strong>——GPTQ / AWQ / GGUF。INT4 量化后 Loss 几乎不变，但 <strong>显存 ×1/4、速度 ×2</strong>（跑本地 70B 全靠它）</li>
-        <li><span class="metric-name">推理端 · KV Cache</span><br>把每步解码的 Key/Value 缓存下来，避免重复计算——长上下文场景下推理速度 ×5–10</li>
-        <li><span class="metric-name">推理端 · 投机采样</span><br>小模型（Draft）先快速猜几个 token，大模型（Target）批量验证——<strong>速度 ×2–3，Loss 无损</strong>（Medusa / SpecInfer）</li>
-      </ul>
-      <p class="note">Compute 路径是<strong>部署最关键</strong>的——训练优化让大模型"训得起"，推理优化让大模型"跑得动"。INT4 量化 + KV Cache + Flash Attention 是本地部署三件套。</p>
     </div>
   </div>
 
   <div class="card">
-    <svg viewBox="0 0 720 540" role="img" aria-label="AI基础知识框架树状图：AI基础下的二分类混淆矩阵，包含四个基础指标和四个评价指标">
-      <defs>
-        <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
-          <circle class="grid-dot" cx="1" cy="1" r="1"/>
-        </pattern>
-      </defs>
-      <rect x="0" y="0" width="720" height="540" rx="10" fill="url(#grid)"/>
-
-      <!-- 连线：AI基础 → 混淆矩阵 -->
-      <path class="edge main" d="M128 270 H166"/>
-      <!-- 连线：混淆矩阵 → 两个指标组 -->
-      <path class="edge" d="M294 270 H312 Q320 270 320 262 V147 Q320 139 328 139 H330"/>
-      <path class="edge" d="M294 270 H312 Q320 270 320 278 V393 Q320 401 328 401 H330"/>
-      <!-- 连线：基础指标组 → 四个叶子 -->
-      <path class="edge" d="M440 139 H458 V52 H480"/>
-      <path class="edge" d="M440 139 H458 V110 H480"/>
-      <path class="edge" d="M440 139 H458 V168 H480"/>
-      <path class="edge" d="M440 139 H458 V226 H480"/>
-      <!-- 连线：评价指标组 → 四个叶子 -->
-      <path class="edge" d="M440 401 H458 V314 H480"/>
-      <path class="edge" d="M440 401 H458 V372 H480"/>
-      <path class="edge" d="M440 401 H458 V430 H480"/>
-      <path class="edge" d="M440 401 H458 V488 H480"/>
-
-      <!-- 第1列：AI基础（根/焦点） -->
-      <g class="node-focus" transform="translate(32,246)">
-        <rect class="node-box" width="96" height="48" rx="8"/>
-        <text class="node-title" x="48" y="29" text-anchor="middle">AI 基础</text>
-      </g>
-
-      <!-- 第2列：二分类混淆矩阵 -->
-      <g class="node-focus" transform="translate(166,246)">
-        <rect class="node-box" width="128" height="48" rx="8"/>
-        <text class="node-title" x="64" y="29" text-anchor="middle">二分类混淆矩阵</text>
-      </g>
-
-      <!-- 第3列：两个指标组 -->
-      <g class="node" transform="translate(330,113)">
-        <rect class="node-box" width="110" height="52" rx="8"/>
-        <text class="node-title" x="55" y="23" text-anchor="middle">四个基础指标</text>
-        <text class="node-sub" x="55" y="41" text-anchor="middle">矩阵四要素</text>
-      </g>
-      <g class="node" transform="translate(330,375)">
-        <rect class="node-box" width="110" height="52" rx="8"/>
-        <text class="node-title" x="55" y="23" text-anchor="middle">四个评价指标</text>
-        <text class="node-sub" x="55" y="41" text-anchor="middle">模型评价标准</text>
-      </g>
-
-      <!-- 第4列：基础指标叶子 -->
-      <g class="node" transform="translate(480,30)">
-        <rect class="node-box" width="200" height="44" rx="8"/>
-        <text class="node-title" x="12" y="19">TP 真正例</text>
-        <text class="node-sub" x="12" y="36">实际为正 · 预测为正</text>
-      </g>
-      <g class="node" transform="translate(480,88)">
-        <rect class="node-box" width="200" height="44" rx="8"/>
-        <text class="node-title" x="12" y="19">FP 假正例</text>
-        <text class="node-sub" x="12" y="36">实际为负 · 预测为正（误报）</text>
-      </g>
-      <g class="node" transform="translate(480,146)">
-        <rect class="node-box" width="200" height="44" rx="8"/>
-        <text class="node-title" x="12" y="19">TN 真负例</text>
-        <text class="node-sub" x="12" y="36">实际为负 · 预测为负</text>
-      </g>
-      <g class="node" transform="translate(480,204)">
-        <rect class="node-box" width="200" height="44" rx="8"/>
-        <text class="node-title" x="12" y="19">FN 假负例</text>
-        <text class="node-sub" x="12" y="36">实际为正 · 预测为负（漏报）</text>
-      </g>
-
-      <!-- 第4列：评价指标叶子 -->
-      <g class="node" transform="translate(480,292)">
-        <rect class="node-box" width="200" height="44" rx="8"/>
-        <text class="node-title" x="12" y="19">Accuracy 准确率</text>
-        <text class="node-sub" x="12" y="36">(TP+TN) / N　整体判对比例</text>
-      </g>
-      <g class="node" transform="translate(480,350)">
-        <rect class="node-box" width="200" height="44" rx="8"/>
-        <text class="node-title" x="12" y="19">Precision 精确率</text>
-        <text class="node-sub" x="12" y="36">TP / (TP+FP)　预测为正的纯度</text>
-      </g>
-      <g class="node" transform="translate(480,408)">
-        <rect class="node-box" width="200" height="44" rx="8"/>
-        <text class="node-title" x="12" y="19">Recall 召回率</text>
-        <text class="node-sub" x="12" y="36">TP / (TP+FN)　正例被找出比例</text>
-      </g>
-      <g class="node" transform="translate(480,466)">
-        <rect class="node-box" width="200" height="44" rx="8"/>
-        <text class="node-title" x="12" y="19">F1 值</text>
-        <text class="node-sub" x="12" y="36">2PR / (P+R)　P 与 R 的调和均值</text>
-      </g>
-    </svg>
-  </div>
-
-  <div class="grid2">
-    <div class="card">
-      <h2>混淆矩阵（2×2）</h2>
-      <table>
-        <tr>
-          <th></th>
-          <th>预测：正例</th>
-          <th>预测：负例</th>
-        </tr>
-        <tr>
-          <th>实际：正例</th>
-          <td class="tag tp">TP 真正例</td>
-          <td class="tag fn">FN 假负例</td>
-        </tr>
-        <tr>
-          <th>实际：负例</th>
-          <td class="tag fp">FP 假正例</td>
-          <td class="tag tn">TN 真负例</td>
-        </tr>
-      </table>
-      <p class="note">记忆口诀：先看真假（预测对不对），再看正负（预测成什么）。</p>
-    </div>
-
-    <div class="card">
-      <h2>完整公式（N = 样本总数）</h2>
-      <ul>
-        <li><span class="metric-name">准确率 Accuracy</span><br><code>Accuracy = (TP + TN) / (TP + FP + TN + FN)</code></li>
-        <li><span class="metric-name">精确率 Precision</span><br><code>Precision = TP / (TP + FP)</code></li>
-        <li><span class="metric-name">召回率 Recall（灵敏度）</span><br><code>Recall = TP / (TP + FN)</code></li>
-        <li><span class="metric-name">F1 值</span><br><code>F1 = 2·P·R / (P + R)</code></li>
-      </ul>
-      <p class="note">类别不平衡时 Accuracy 可能虚高，应重点看 Precision、Recall 与 F1。</p>
+    <h2>混淆矩阵（2×2）与分类评估指标</h2>
+    <div class="grid2">
+      <div>
+        <table>
+          <tr>
+            <th></th>
+            <th>预测：正例</th>
+            <th>预测：负例</th>
+          </tr>
+          <tr>
+            <th>实际：正例</th>
+            <td class="tag tp">TP (真正例)</td>
+            <td class="tag fn">FN (漏报)</td>
+          </tr>
+          <tr>
+            <th>实际：负例</th>
+            <td class="tag fp">FP (误报)</td>
+            <td class="tag tn">TN (真负例)</td>
+          </tr>
+        </table>
+      </div>
+      <div>
+        <ul>
+          <li><span class="metric-name">Accuracy 准确率</span> = (TP+TN) / 总样本。长尾下易失效。</li>
+          <li><span class="metric-name">Precision 精确率</span> = TP / (TP+FP)。预测为正的纯度。</li>
+          <li><span class="metric-name">Recall 召回率</span> = TP / (TP+FN)。正例被找出的比例。</li>
+          <li><span class="metric-name">F1 Score</span> = 2·P·R / (P+R)。精确率与召回率的调和均值。</li>
+        </ul>
+      </div>
     </div>
   </div>
+
 </div>
+
 </body>
 </html>
